@@ -2,19 +2,14 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronDown, MapPin, Landmark, TrendingUp } from "lucide-react";
 
-const DecoCorner = ({ className }: { className?: string }) => (
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" className={className}>
-    <path d="M2 38 L2 2 L38 2" stroke="hsl(39 46% 61%)" strokeWidth="1" fill="none"/>
-    <path d="M8 32 L8 8 L32 8" stroke="hsl(39 46% 61%)" strokeWidth="0.4" fill="none"/>
-  </svg>
-);
-
-const DecoOrnament = () => (
-  <svg width="120" height="20" viewBox="0 0 120 20" fill="none" className="mx-auto">
-    <line x1="0" y1="10" x2="50" y2="10" stroke="hsl(39 46% 61%)" strokeWidth="0.5"/>
-    <rect x="54" y="6" width="8" height="8" transform="rotate(45 58 10)" stroke="hsl(39 46% 61%)" strokeWidth="0.8" fill="none"/>
-    <line x1="66" y1="10" x2="120" y2="10" stroke="hsl(39 46% 61%)" strokeWidth="0.5"/>
-  </svg>
+const DecoRule = () => (
+  <div className="flex items-center justify-center gap-3 my-6">
+    <div className="h-px w-10 bg-primary/35" />
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+      <rect x="1" y="1" width="8" height="8" transform="rotate(45 5 5)" stroke="hsl(39 46% 61%)" strokeWidth="0.8" fill="none"/>
+    </svg>
+    <div className="h-px w-10 bg-primary/35" />
+  </div>
 );
 
 const valueCards = [
@@ -65,113 +60,137 @@ export default function Home() {
     <main>
       {/* ── HERO ── */}
       <section
-        className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
-        style={{ background: "radial-gradient(ellipse at center top, hsl(30 20% 10%) 0%, hsl(30 15% 5%) 60%, hsl(30 10% 3%) 100%)" }}
+        className="relative min-h-screen flex flex-col overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% 0%, hsl(30 22% 9%) 0%, hsl(30 15% 5%) 55%, hsl(30 10% 3%) 100%)",
+        }}
       >
-        <div className="absolute inset-0 opacity-[0.04]">
+        {/* Subtle grid overlay */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
           <div className="deco-pattern absolute inset-0" />
         </div>
-        <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent hidden md:block" />
-        <div className="absolute right-8 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent hidden md:block" />
-        <DecoCorner className="absolute top-12 left-12 hidden md:block" />
-        <DecoCorner className="absolute top-12 right-12 rotate-90 hidden md:block" />
-        <DecoCorner className="absolute bottom-16 left-12 -rotate-90 hidden md:block" />
-        <DecoCorner className="absolute bottom-16 right-12 rotate-180 hidden md:block" />
 
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-12 text-center pt-20">
+        {/* Vertical accent lines — desktop only, away from edges */}
+        <div className="absolute left-16 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/20 to-transparent hidden xl:block pointer-events-none" />
+        <div className="absolute right-16 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/20 to-transparent hidden xl:block pointer-events-none" />
+
+        {/* Main content — padded for navbar (68px) + vertical breathing room */}
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full px-5 sm:px-8 pt-20 pb-16 text-center">
+
+          {/* Eyebrow */}
           <motion.p
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-primary tracking-[0.4em] text-xs uppercase font-sans mb-10"
+            transition={{ duration: 0.7 }}
+            className="font-sans text-[10px] sm:text-xs tracking-[0.38em] uppercase text-primary/80 mb-6 sm:mb-8"
           >
-            Colonia Tabacalera · Ciudad de México
+            Colonia Tabacalera &nbsp;·&nbsp; Ciudad de México
           </motion.p>
 
+          {/* Title block */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
+            transition={{ duration: 0.9, delay: 0.15 }}
+            className="w-full max-w-5xl mx-auto"
           >
+            {/* EDISON */}
             <h1
-              className="font-serif text-7xl md:text-[10rem] lg:text-[13rem] tracking-[0.15em] text-foreground leading-none"
-              style={{ textShadow: "0 0 80px hsl(39 46% 61% / 0.15)" }}
+              className="font-serif leading-none tracking-[0.12em] text-foreground/95"
+              style={{
+                fontSize: "clamp(2.8rem, 10vw, 8rem)",
+                textShadow: "0 0 80px hsl(39 46% 61% / 0.12)",
+              }}
             >
               EDISON
             </h1>
-            <div className="flex items-center justify-center gap-4 -mt-2 md:-mt-4">
-              <div className="h-px flex-1 max-w-[80px] md:max-w-[200px] bg-primary/40" />
-              <span className="font-serif text-5xl md:text-8xl lg:text-[9rem] tracking-[0.2em] text-primary leading-none">58</span>
-              <div className="h-px flex-1 max-w-[80px] md:max-w-[200px] bg-primary/40" />
+
+            {/* 58 with flanking rules */}
+            <div className="flex items-center justify-center gap-3 sm:gap-5 mt-[-0.04em]">
+              <div
+                className="h-px flex-1 max-w-[60px] sm:max-w-[130px] bg-gradient-to-r from-transparent to-primary/40"
+              />
+              <span
+                className="font-serif leading-none tracking-[0.18em] text-primary"
+                style={{ fontSize: "clamp(2.2rem, 7.5vw, 6rem)" }}
+              >
+                58
+              </span>
+              <div
+                className="h-px flex-1 max-w-[60px] sm:max-w-[130px] bg-gradient-to-l from-transparent to-primary/40"
+              />
             </div>
           </motion.div>
 
+          {/* Ornament */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="my-8 md:my-10"
+            initial={{ opacity: 0, scaleX: 0.5 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.7, delay: 0.4 }}
           >
-            <DecoOrnament />
+            <DecoRule />
           </motion.div>
 
+          {/* Punchline */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.7 }}
-            className="font-serif text-xl md:text-2xl lg:text-3xl text-foreground/90 max-w-2xl mx-auto leading-relaxed italic tracking-wide"
+            transition={{ duration: 0.7, delay: 0.55 }}
+            className="font-serif italic text-foreground/80 max-w-lg mx-auto leading-snug"
+            style={{ fontSize: "clamp(1rem, 2.2vw, 1.35rem)" }}
           >
-            "Más que un desarrollo inmobiliario, es una declaración de diseño e historia."
+            "Más que un desarrollo inmobiliario,<br className="hidden sm:block" /> es una declaración de diseño e historia."
           </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.9 }}
-            className="font-sans text-sm md:text-base text-foreground/55 max-w-xl mx-auto mt-6 leading-relaxed font-light tracking-wide"
-          >
-            Un edificio con legado arquitectónico en la colonia Tabacalera, transformado para una nueva forma de habitar e invertir en la CDMX.
-          </motion.p>
-
+          {/* CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mt-10 md:mt-12"
+            transition={{ duration: 0.6, delay: 0.75 }}
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mt-8 sm:mt-10 w-full max-w-sm sm:max-w-none mx-auto"
           >
             <Link
               href="/contacto"
               data-testid="button-hero-agendar"
-              className="px-10 py-4 bg-primary text-primary-foreground font-sans text-sm tracking-[0.2em] uppercase hover:bg-primary/90 transition-all duration-300 font-medium inline-block"
-              style={{ boxShadow: "0 0 30px hsl(39 46% 61% / 0.2)" }}
+              className="px-8 sm:px-10 py-3.5 sm:py-4 bg-primary text-primary-foreground font-sans text-xs tracking-[0.22em] uppercase hover:bg-primary/90 transition-colors duration-250 text-center"
+              style={{ boxShadow: "0 0 28px hsl(39 46% 61% / 0.22)" }}
             >
               Agendar Cita
             </Link>
             <Link
               href="/proyecto"
               data-testid="button-hero-proyecto"
-              className="px-10 py-4 border border-primary/50 text-primary font-sans text-sm tracking-[0.2em] uppercase hover:border-primary hover:bg-primary/5 transition-all duration-300 inline-block"
+              className="px-8 sm:px-10 py-3.5 sm:py-4 border border-primary/40 text-primary/90 font-sans text-xs tracking-[0.22em] uppercase hover:border-primary hover:text-primary hover:bg-primary/5 transition-all duration-250 text-center"
             >
               Conocer el Proyecto
             </Link>
           </motion.div>
         </div>
 
+        {/* Scroll nudge */}
         <motion.button
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.8, duration: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
+          transition={{ delay: 1.8, duration: 0.8 }}
+          className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 cursor-pointer z-10"
           onClick={scrollDown}
+          aria-label="Desplazar hacia abajo"
         >
-          <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity }}>
-            <span className="text-primary/40 text-xs tracking-[0.3em] uppercase font-sans block mb-1">Descubrir</span>
-            <ChevronDown size={16} className="text-primary/40 mx-auto" />
+          <motion.div
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col items-center gap-1"
+          >
+            <span className="font-sans text-[9px] tracking-[0.35em] uppercase text-primary/30">
+              Descubrir
+            </span>
+            <ChevronDown size={14} className="text-primary/30" />
           </motion.div>
         </motion.button>
       </section>
 
-      {/* ── VALOR RÁPIDO ── */}
+      {/* ── VALOR ── */}
       <section id="home-valor" className="py-24 md:py-32 px-6 md:px-12 max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">El Proyecto</p>
@@ -213,7 +232,7 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Quick metrics */}
+        {/* Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-primary/10">
           {metrics.map((m, i) => (
             <motion.div
