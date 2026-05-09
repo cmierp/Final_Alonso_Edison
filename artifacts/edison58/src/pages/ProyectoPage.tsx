@@ -1,145 +1,314 @@
 import PageHeader from "@/components/PageHeader";
 import CTABanner from "@/components/CTABanner";
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-
-const placeholders = [
-  { label: "Fachada Principal", sub: "Vista exterior del edificio" },
-  { label: "Render — Suite Tipo A", sub: "Espacios habitacionales" },
-  { label: "Render — Suite Tipo B", sub: "Distribución y tipología" },
-  { label: "Lobby y Acceso", sub: "Área de ingreso restaurada" },
-  { label: "Planos Arquitectónicos", sub: "Tipologías disponibles" },
-  { label: "Detalles Art Déco", sub: "Elementos de conservación" },
-  { label: "Terraza / Áreas Comunes", sub: "Amenidades del proyecto" },
-  { label: "Render 3D General", sub: "Vista panorámica del desarrollo" },
-];
+import { Link } from "wouter";
+import { MapPin, TrendingUp, Home, Layers } from "lucide-react";
 
 const tipologias = [
-  { tipo: "Suite Studio", area: "Por definir", desc: "Espacios compactos de alto diseño, ideales para inversión o habitación individual." },
-  { tipo: "Departamento 1 Rec.", area: "Por definir", desc: "Distribución funcional con recámara independiente y sala de estar integrada." },
-  { tipo: "Departamento 2 Rec.", area: "Por definir", desc: "Opción familiar con dos recámaras, máximo aprovechamiento del espacio histórico." },
+  {
+    tipo: "Departamento 1 Recámara",
+    unidades: 6,
+    recamaras: 1,
+    banos: 1,
+    area: "44 – 52 m²",
+    extra: "—",
+    estado: "Disponible",
+  },
+  {
+    tipo: "Departamento 2 Recámaras",
+    unidades: 3,
+    recamaras: 2,
+    banos: 2,
+    area: "54 – 58 m²",
+    extra: "—",
+    estado: "Disponible",
+  },
+  {
+    tipo: "1 Rec. + Roof Garden Privado",
+    unidades: 2,
+    recamaras: 1,
+    banos: 1,
+    area: "44 – 50 m²",
+    extra: "Terraza exclusiva",
+    estado: "Disponible",
+  },
 ];
 
-export default function ProyectoPage() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+const mejoras = [
+  "Remodelación de fachada conservando elementos Art Déco originales",
+  "Renovación de áreas comunes preservando la esencia histórica del edificio",
+  "Lobby con sistema de seguridad CCTV y control de acceso",
+  "Cocinas equipadas con muebles y acabados nuevos",
+  "Muebles de baño, pisos, canceles y ventanas nuevos",
+  "Instalaciones eléctricas e hidrosanitarias nuevas",
+  "Tinacos y calentadores de agua nuevos",
+];
 
+const potencial = [
+  { label: "Alta demanda", desc: "Vivienda en zonas céntricas de CDMX con oferta limitada" },
+  { label: "Plusvalía sostenida", desc: "Tabacalera: zona en revalorización con conectividad y patrimonio" },
+  { label: "Renta de larga y corta estancia", desc: "Ubicación ideal para Airbnb o arrendamiento tradicional" },
+];
+
+const puntosCercanos = [
+  "Monumento a la Revolución",
+  "Paseo de la Reforma",
+  "Frontón México",
+  "Museo Universitario del Chopo",
+  "WTC Ciudad de México",
+  "Hoteles y corporativos",
+  "Metro Revolución / Hidalgo",
+  "Ciclovías y cicloestaciones",
+];
+
+const fade = (i = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.6, delay: i * 0.1 },
+});
+
+export default function ProyectoPage() {
   return (
     <main>
       <PageHeader
         label="El Desarrollo"
         title="Edison 58"
         titleAccent="Una nueva etapa para un edificio con historia"
-        subtitle="Renovación, preservación y comercialización de espacios habitacionales de alto valor arquitectónico en la Colonia Tabacalera, CDMX."
+        subtitle="Renovación, preservación y comercialización de 11 espacios habitacionales de alto valor arquitectónico en la Colonia Tabacalera, CDMX."
       />
 
-      {/* Descripción */}
+      {/* Descripción + Ficha */}
       <section className="py-20 md:py-28 px-6 md:px-12 max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-20 mb-20">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
+        <div className="grid md:grid-cols-2 gap-12 md:gap-20 mb-24">
+          <motion.div {...fade()}>
             <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-6">El Edificio</p>
             <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6 leading-tight">
               Un edificio que habla<br />por sí mismo
             </h2>
             <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
-              Edison 58 es un edificio con valor histórico y arquitectónico ubicado en la Colonia Tabacalera, una de las zonas más céntricas y conectadas de la Ciudad de México. Diseñado por los reconocidos arquitectos Teodoro Kunhardt y Joaquín Capilla, el inmueble forma parte del patrimonio arquitectónico catalogado por el INBA e INAH.
+              Edison 58 es un edificio con valor histórico y arquitectónico ubicado en la Colonia Tabacalera. Diseñado por los reconocidos arquitectos Teodoro Kunhardt y Joaquín Capilla, forma parte del patrimonio catalogado por el INBA e INAH.
             </p>
             <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
-              La intervención en Edison 58 está concebida para renovar y preservar sus elementos originales, poniendo en valor la arquitectura Art Déco que lo define, al tiempo que se incorporan los estándares de habitabilidad y confort contemporáneos.
+              La intervención conserva los elementos Art Déco originales mientras incorpora estándares contemporáneos de habitabilidad y confort.
             </p>
             <p className="font-sans text-sm text-foreground/55 leading-relaxed">
-              El resultado es una oportunidad única para habitar o invertir en un inmueble con identidad, en una zona que combina el valor del pasado con las oportunidades del futuro.
+              El resultado: 11 unidades únicas para habitar o invertir en un inmueble con identidad en una zona que combina el valor del pasado con las oportunidades del presente.
             </p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="space-y-px"
-          >
+          <motion.div {...fade(0.1)} className="space-y-px">
             {[
-              { label: "Ubicación", value: "Calle Edison 58, Colonia Tabacalera" },
-              { label: "Alcaldía", value: "Cuauhtémoc, Ciudad de México" },
-              { label: "Código Postal", value: "06030" },
+              { label: "Dirección", value: "Calle Edison 58, Colonia Tabacalera" },
+              { label: "Alcaldía", value: "Cuauhtémoc, Ciudad de México · C.P. 06030" },
               { label: "Tipo", value: "Edificio histórico — uso habitacional" },
               { label: "Clasificación", value: "Patrimonio INBA / INAH" },
               { label: "Arquitectos", value: "Teodoro Kunhardt & Joaquín Capilla" },
               { label: "Estilo", value: "Art Déco / Neogótico Civil" },
+              { label: "Unidades totales", value: "11 departamentos" },
+              { label: "Superficie vendible", value: "590 m² vendibles" },
+              { label: "Amenidades", value: "Lobby · Roof garden común" },
               { label: "Estado", value: "En proceso de intervención" },
             ].map((item) => (
               <div key={item.label} className="flex gap-6 py-4 border-b border-primary/10">
-                <span className="font-sans text-xs text-primary/60 tracking-wide uppercase w-32 flex-shrink-0 pt-0.5">{item.label}</span>
+                <span className="font-sans text-xs text-primary/60 tracking-wide uppercase w-36 flex-shrink-0 pt-0.5">{item.label}</span>
                 <span className="font-sans text-sm text-foreground/70">{item.value}</span>
               </div>
             ))}
           </motion.div>
         </div>
 
-        {/* Renders grid */}
-        <div className="mb-6">
-          <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-8">Renders & Documentación</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-primary/10" ref={ref}>
-            {placeholders.map((item, i) => (
+        {/* Mejoras */}
+        <div className="mb-24">
+          <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-8">Alcance de la Intervención</p>
+          <div className="grid md:grid-cols-2 gap-px bg-primary/10">
+            {mejoras.map((m, i) => (
               <motion.div
-                key={item.label}
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
-                className="bg-background aspect-[4/3] flex flex-col items-center justify-center gap-3 group hover:bg-card hover:border-primary/20 transition-all duration-400 border border-transparent cursor-pointer p-4"
+                key={m}
+                {...fade(i * 0.07)}
+                className="bg-background p-6 flex items-start gap-4"
               >
-                <div className="w-8 h-px bg-primary/25 group-hover:w-12 transition-all duration-300" />
-                <p className="font-serif text-sm text-foreground/50 group-hover:text-foreground transition-colors duration-300 text-center">{item.label}</p>
-                <p className="font-sans text-xs text-foreground/25 tracking-widest uppercase group-hover:text-primary/50 transition-colors duration-300 text-center">{item.sub}</p>
-                <div className="w-8 h-px bg-primary/25 group-hover:w-12 transition-all duration-300" />
+                <div className="w-1.5 h-1.5 bg-primary flex-shrink-0 mt-1.5" />
+                <p className="font-sans text-sm text-foreground/60 leading-relaxed">{m}</p>
               </motion.div>
             ))}
           </div>
-          <p className="font-sans text-xs text-foreground/20 text-center mt-4">
-            Imágenes y renders de carácter ilustrativo. Material en actualización.
-          </p>
         </div>
       </section>
 
       {/* Tipologías */}
       <section className="py-20 md:py-24 px-6 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
         <div className="max-w-6xl mx-auto">
-          <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-8">Tipologías</p>
-          <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-12">
-            Espacios disponibles
-          </h2>
-          <div className="grid md:grid-cols-3 gap-px bg-primary/10">
+          <div className="mb-12">
+            <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4">Tipologías y Disponibilidad</p>
+            <h2 className="font-serif text-3xl md:text-4xl text-foreground">
+              11 unidades · 3 tipologías
+            </h2>
+            <p className="font-sans text-sm text-foreground/40 mt-4 max-w-lg">
+              De 44 a 58 m² habitables, más terrazas y roof gardens privativos según tipología.
+            </p>
+          </div>
+
+          {/* Desktop table */}
+          <div className="hidden md:block mb-8">
+            <div className="grid grid-cols-6 gap-px bg-primary/10 mb-px">
+              {["Tipología", "Unidades", "Recámaras", "Baños", "Superficie", "Estado"].map((h) => (
+                <div key={h} className="bg-card px-5 py-3">
+                  <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-primary/50">{h}</span>
+                </div>
+              ))}
+            </div>
             {tipologias.map((t, i) => (
               <motion.div
                 key={t.tipo}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="bg-background p-10 md:p-12"
+                {...fade(i * 0.1)}
+                className="grid grid-cols-6 gap-px bg-primary/10 mb-px"
               >
-                <div className="h-32 border border-primary/10 flex items-center justify-center mb-8">
-                  <span className="font-sans text-xs text-foreground/20 tracking-widest uppercase">Plano</span>
+                <div className="bg-background px-5 py-5">
+                  <p className="font-serif text-base text-foreground leading-snug">{t.tipo}</p>
+                  {t.extra !== "—" && (
+                    <p className="font-sans text-xs text-primary mt-1">{t.extra}</p>
+                  )}
                 </div>
-                <h3 className="font-serif text-xl text-foreground mb-2">{t.tipo}</h3>
-                <p className="font-sans text-xs text-primary tracking-[0.2em] uppercase mb-4">{t.area}</p>
-                <p className="font-sans text-sm text-foreground/50 leading-relaxed">{t.desc}</p>
+                <div className="bg-background px-5 py-5 flex items-center">
+                  <span className="font-serif text-2xl text-primary">{t.unidades}</span>
+                </div>
+                <div className="bg-background px-5 py-5 flex items-center">
+                  <span className="font-sans text-sm text-foreground/65">{t.recamaras}</span>
+                </div>
+                <div className="bg-background px-5 py-5 flex items-center">
+                  <span className="font-sans text-sm text-foreground/65">{t.banos}</span>
+                </div>
+                <div className="bg-background px-5 py-5 flex items-center">
+                  <span className="font-sans text-sm text-foreground/65">{t.area}</span>
+                </div>
+                <div className="bg-background px-5 py-5 flex items-center">
+                  <span className="font-sans text-xs text-primary tracking-[0.15em] uppercase">{t.estado}</span>
+                </div>
               </motion.div>
             ))}
+          </div>
+
+          {/* Mobile cards */}
+          <div className="md:hidden space-y-px mb-8">
+            {tipologias.map((t, i) => (
+              <motion.div key={t.tipo} {...fade(i * 0.1)} className="bg-background p-6">
+                <p className="font-serif text-lg text-foreground mb-1">{t.tipo}</p>
+                {t.extra !== "—" && <p className="font-sans text-xs text-primary mb-3">{t.extra}</p>}
+                <div className="grid grid-cols-2 gap-3 mt-4">
+                  {[
+                    { k: "Unidades", v: String(t.unidades) },
+                    { k: "Recámaras", v: String(t.recamaras) },
+                    { k: "Baños", v: String(t.banos) },
+                    { k: "Superficie", v: t.area },
+                  ].map(({ k, v }) => (
+                    <div key={k}>
+                      <p className="font-sans text-[10px] text-primary/50 tracking-[0.2em] uppercase mb-0.5">{k}</p>
+                      <p className="font-sans text-sm text-foreground/70">{v}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 pt-4 border-t border-primary/10">
+                  <span className="font-sans text-xs text-primary tracking-[0.15em] uppercase">{t.estado}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="font-sans text-xs text-foreground/20 text-center">
+            Precios y condiciones de adquisición disponibles a solicitud. Contacta a nuestros asesores.
+          </p>
+
+          <div className="flex justify-center mt-8">
+            <Link
+              href="/contacto"
+              className="px-10 py-4 bg-primary text-primary-foreground font-sans text-xs tracking-[0.22em] uppercase hover:bg-primary/90 transition-colors duration-250"
+            >
+              Solicitar Información
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Ubicación */}
+      <section className="py-20 md:py-28 px-6 md:px-12 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
+          <motion.div {...fade()}>
+            <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-6">Ubicación</p>
+            <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6 leading-tight">
+              Tabacalera,<br />
+              <span className="text-primary">el corazón de la CDMX</span>
+            </h2>
+            <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-6">
+              La Colonia Tabacalera concentra lo mejor de la vida urbana en Ciudad de México: patrimonio histórico, conectividad excepcional, museos, corporativos, gastronomía y servicios. Una zona con valor urbano probado y tendencia de revalorización sostenida.
+            </p>
+            <p className="font-sans text-sm text-foreground/55 leading-relaxed">
+              Edison 58 se encuentra en el centro de todo esto, a pasos de Reforma, el Monumento a la Revolución y el Frontón México.
+            </p>
+          </motion.div>
+
+          <motion.div {...fade(0.1)}>
+            <p className="font-sans text-xs text-primary/60 tracking-[0.25em] uppercase mb-5">Puntos de interés cercanos</p>
+            <div className="grid grid-cols-2 gap-px bg-primary/10">
+              {puntosCercanos.map((punto) => (
+                <div key={punto} className="bg-background px-5 py-4 flex items-center gap-3">
+                  <MapPin size={12} className="text-primary/50 flex-shrink-0" strokeWidth={1.5} />
+                  <p className="font-sans text-xs text-foreground/60">{punto}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Potencial Patrimonial */}
+      <section className="py-20 md:py-24 px-6 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14">
+            <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">Inversión</p>
+            <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
+              Potencial patrimonial
+            </h2>
+            <p className="font-sans text-sm text-foreground/40 max-w-md mx-auto leading-relaxed">
+              Invertir en Edison 58 es posicionarse en una zona de alta demanda y oferta limitada, con un activo que combina historia, diseño y ubicación.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-px bg-primary/10">
+            {potencial.map((p, i) => (
+              <motion.div
+                key={p.label}
+                {...fade(i * 0.12)}
+                className="bg-background p-10 md:p-12"
+              >
+                <div className="w-10 h-px bg-primary/40 mb-8" />
+                <h3 className="font-serif text-xl text-foreground mb-4">{p.label}</h3>
+                <p className="font-sans text-sm text-foreground/50 leading-relaxed">{p.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-14 border border-primary/15 p-8 md:p-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              {[
+                { value: "11", label: "Unidades disponibles" },
+                { value: "590 m²", label: "Superficie vendible" },
+                { value: "Tabacalera", label: "Zona estratégica, CDMX" },
+                { value: "INBA/INAH", label: "Patrimonio certificado" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-serif text-2xl md:text-3xl text-primary mb-2">{stat.value}</p>
+                  <p className="font-sans text-xs text-foreground/35 uppercase tracking-wide leading-snug">{stat.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <CTABanner
         title="Agenda una visita a Edison 58"
-        subtitle="Conoce los espacios disponibles, condiciones de adquisición y el proyecto completo de la mano de nuestros asesores."
+        subtitle="Conoce los espacios, condiciones de adquisición y el proyecto completo de la mano de nuestros asesores."
       />
     </main>
   );

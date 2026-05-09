@@ -8,10 +8,8 @@ const navLinks = [
   { label: "Inicio", path: "/" },
   { label: "El Proyecto", path: "/proyecto" },
   { label: "Historia y Arquitectura", path: "/historia" },
-  { label: "Quiénes Somos", path: "/quienes-somos" },
-  { label: "Antes & Después", path: "/antes-despues" },
+  { label: "Desarrollador", path: "/desarrollador" },
   { label: "Galería", path: "/galeria" },
-  { label: "Ubicación", path: "/ubicacion" },
   { label: "Contacto", path: "/contacto" },
 ];
 
@@ -22,10 +20,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-12 mb-16">
           {/* Brand */}
           <div>
-            <Link
-              href="/"
-              className="inline-block mb-6 cursor-pointer"
-            >
+            <Link href="/" className="inline-block mb-6 cursor-pointer">
               <div className="flex items-center gap-3">
                 <span className="font-serif text-3xl tracking-[0.2em] text-foreground">EDISON</span>
                 <div className="h-5 w-px bg-primary/40" />
@@ -86,7 +81,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Divider */}
         <div className="flex items-center gap-4 mb-8">
           <div className="h-px flex-1 bg-primary/10" />
           <svg width="30" height="10" viewBox="0 0 30 10" fill="none">
@@ -95,7 +89,6 @@ export default function Footer() {
           <div className="h-px flex-1 bg-primary/10" />
         </div>
 
-        {/* Bottom */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-foreground/20 font-sans text-xs">
           <p>© {new Date().getFullYear()} Edison 58 · BFC Arquitectos. Todos los derechos reservados.</p>
           <p>Las imágenes, renders y materiales gráficos son de carácter ilustrativo.</p>

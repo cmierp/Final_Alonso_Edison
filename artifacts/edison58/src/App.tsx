@@ -6,10 +6,8 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import ProyectoPage from "@/pages/ProyectoPage";
 import HistoriaPage from "@/pages/HistoriaPage";
-import QuienesSomosPage from "@/pages/QuienesSomosPage";
-import AntesDespuesPage from "@/pages/AntesDespuesPage";
+import DesarrolladorPage from "@/pages/DesarrolladorPage";
 import GaleriaPage from "@/pages/GaleriaPage";
-import UbicacionPage from "@/pages/UbicacionPage";
 import ContactoPage from "@/pages/ContactoPage";
 import Navbar from "@/components/Navbar";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -23,10 +21,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/proyecto" component={ProyectoPage} />
       <Route path="/historia" component={HistoriaPage} />
-      <Route path="/quienes-somos" component={QuienesSomosPage} />
-      <Route path="/antes-despues" component={AntesDespuesPage} />
+      <Route path="/desarrollador" component={DesarrolladorPage} />
       <Route path="/galeria" component={GaleriaPage} />
-      <Route path="/ubicacion" component={UbicacionPage} />
       <Route path="/contacto" component={ContactoPage} />
       <Route component={NotFound} />
     </Switch>

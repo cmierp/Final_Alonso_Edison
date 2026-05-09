@@ -6,10 +6,9 @@ import { Menu, X } from "lucide-react";
 const navLinks = [
   { label: "Proyecto", path: "/proyecto" },
   { label: "Historia", path: "/historia" },
-  { label: "Quiénes Somos", path: "/quienes-somos" },
-  { label: "Antes & Después", path: "/antes-despues" },
+  { label: "Desarrollador", path: "/desarrollador" },
   { label: "Galería", path: "/galeria" },
-  { label: "Ubicación", path: "/ubicacion" },
+  { label: "Contacto", path: "/contacto" },
 ];
 
 export default function Navbar() {
@@ -49,17 +48,15 @@ export default function Navbar() {
           data-testid="nav-logo"
           className="flex items-center gap-2.5 shrink-0 group"
         >
-          <span
-            className="font-serif tracking-[0.22em] text-[15px] text-foreground/90 group-hover:text-primary transition-colors duration-300"
-          >
+          <span className="font-serif tracking-[0.22em] text-[15px] text-foreground/90 group-hover:text-primary transition-colors duration-300">
             EDISON
           </span>
           <div className="h-[14px] w-px bg-primary/35" />
           <span className="font-serif tracking-[0.18em] text-[15px] text-primary">58</span>
         </Link>
 
-        {/* Desktop nav — centered */}
-        <nav className="hidden lg:flex items-center gap-7 flex-1 justify-center">
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center gap-8 flex-1 justify-center">
           {navLinks.map((link) => (
             <Link
               key={link.path}
