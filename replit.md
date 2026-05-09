@@ -1,44 +1,62 @@
-# [Project name]
+# Edison 58 — Landing Page Inmobiliaria Premium
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Landing page de alta conversión para Edison 58, desarrollo inmobiliario histórico en la Colonia Tabacalera, CDMX. Diseño editorial Art Déco, mobile-first, orientado a conversión vía WhatsApp y formulario de contacto.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/edison58 run dev` — correr el frontend (puerto asignado por Replit)
+- `pnpm --filter @workspace/api-server run dev` — correr el API server (puerto 5000)
+- `pnpm run typecheck` — verificación de tipos en todos los paquetes
+- `pnpm run build` — typecheck + build completo
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind CSS v4
+- Animaciones: Framer Motion
+- Formularios: React Hook Form + Zod
+- UI: shadcn/ui (Radix UI)
+- Tipografía: Cormorant Garamond (serif) + Inter (sans)
+- API: Express 5 (scaffold disponible, no usado en primera versión)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/edison58/src/pages/Home.tsx` — página principal (ensambla todas las secciones)
+- `artifacts/edison58/src/components/sections/` — una sección por archivo
+- `artifacts/edison58/src/components/Navbar.tsx` — barra de navegación sticky
+- `artifacts/edison58/src/components/WhatsAppButton.tsx` — botón flotante WhatsApp
+- `artifacts/edison58/src/index.css` — paleta de colores, tipografía, utilidades Art Déco
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Landing page estático sin backend: formulario muestra toast de confirmación (listo para integrar con API/email)
+- Número de WhatsApp hardcodeado como constante en cada sección — cambiar `WHATSAPP_NUMBER` en CTAIntermedia.tsx, Contacto.tsx y WhatsAppButton.tsx
+- Before/After slider construido con estado React y eventos de mouse/touch (sin librería externa)
+- Galería con lightbox propio en React
+- Sección de proyectos en `AntesDepues.tsx` usa array tipado — fácil de extender con más proyectos
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Sitio web comercial premium para el proyecto inmobiliario Edison 58:
+- 13 secciones completas (Hero, Valor, Historia, Quiénes Somos, Objetivos, Resultados, Proyecto, Antes/Después, Galería, Ubicación, CTA, Contacto, Footer)
+- Diseño Art Déco con paleta oscura + acentos dorados
+- Mobile-first, orientado a usuarios que llegan por QR
+- Botón WhatsApp flotante + formulario de contacto con validación
+- Slider antes/después interactivo
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Tono: elegante, arquitectónico, histórico, comercial
+- Sin emojis en la UI
+- Colonia Tabacalera, CDMX — proyecto inmobiliario histórico
+- WhatsApp como canal principal de conversión
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Cambiar `WHATSAPP_NUMBER` en 3 archivos: `CTAIntermedia.tsx`, `Contacto.tsx`, `WhatsAppButton.tsx`
+- Cambiar `EMAIL` en `Contacto.tsx` y `Footer.tsx`
+- Los renders y placeholders de imágenes deben ser reemplazados por activos reales cuando estén disponibles
+- El mapa de Google Maps puede requerir una API key para producción
 
 ## Pointers
 
