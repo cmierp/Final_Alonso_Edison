@@ -204,16 +204,107 @@ export default function Home() {
 
         {/* Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-primary/10">
-          {metrics.map((m, i) => (
-            <motion.div
-              key={m.label}
-              {...fade(i)}
-              className="bg-background p-8 text-center"
-            >
-              <p className="font-serif text-4xl md:text-5xl text-primary mb-3">{m.value}</p>
-              <p className="font-sans text-xs text-foreground/40 uppercase tracking-wide leading-snug">{m.label}</p>
+          {[
+            {
+              value: "11",
+              label: "Unidades disponibles",
+              detail: "3 tipologías · 44 – 58 m²",
+              path: "/proyecto",
+            },
+            {
+              value: "590 m²",
+              label: "Superficie vendible",
+              detail: "Lobby + roof garden común",
+              path: "/proyecto",
+            },
+            {
+              value: "30+",
+              label: "Años de experiencia",
+              detail: "BFC Arquitectos · Grupo Inmobiliario",
+              path: "/desarrollador",
+            },
+            {
+              value: "INBA/INAH",
+              label: "Patrimonio certificado",
+              detail: "Catalogado como patrimonio histórico",
+              path: "/historia",
+            },
+          ].map((m, i) => (
+            <motion.div key={m.label} {...fade(i)}>
+              <Link
+                href={m.path}
+                className="bg-background p-8 md:p-10 text-center flex flex-col items-center group hover:bg-card transition-colors duration-400 h-full cursor-pointer block"
+              >
+                <p
+                  className="font-serif text-4xl md:text-5xl text-primary mb-3 group-hover:text-primary transition-colors"
+                  style={{ textShadow: "0 0 40px hsl(39 46% 61% / 0.15)" }}
+                >
+                  {m.value}
+                </p>
+                <div className="w-5 h-px bg-primary/30 mx-auto mb-3 group-hover:w-8 transition-all duration-300" />
+                <p className="font-sans text-xs text-foreground/55 uppercase tracking-[0.18em] leading-snug mb-2">{m.label}</p>
+                <p className="font-sans text-[10px] text-foreground/25 leading-snug">{m.detail}</p>
+              </Link>
             </motion.div>
           ))}
+        </div>
+      </section>
+
+      {/* ── PROYECTOS ENTREGADOS ── */}
+      <section className="py-20 md:py-28 px-6 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center mb-12">
+            <motion.div {...fade()}>
+              <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">Trayectoria</p>
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-5 leading-tight">
+                Proyectos entregados<br />
+                <span className="text-primary">en zonas céntricas de CDMX</span>
+              </h2>
+              <p className="font-sans text-sm text-foreground/45 leading-relaxed mb-8">
+                El equipo detrás de Edison 58 tiene más de 30 años desarrollando proyectos en colonias estratégicas de la Ciudad de México, con resultados probados de comercialización y absorción de mercado.
+              </p>
+              <Link
+                href="/desarrollador"
+                className="inline-flex items-center gap-3 font-sans text-xs tracking-[0.22em] uppercase text-primary border border-primary/40 px-7 py-3.5 hover:bg-primary hover:text-primary-foreground transition-all duration-250"
+              >
+                Ver experiencia completa
+              </Link>
+            </motion.div>
+
+            <div className="grid grid-cols-2 gap-px bg-primary/10">
+              {[
+                { nombre: "Georgia", colonia: "Nápoles", deps: "12 dep.", tiempo: "4 meses" },
+                { nombre: "Gabriel Mancera", colonia: "Del Valle", deps: "8 dep.", tiempo: "3 meses" },
+                { nombre: "Orozco y Berra", colonia: "Buenavista", deps: "15 dep.", tiempo: "5 meses" },
+                { nombre: "Mitla", colonia: "Narvarte", deps: "10 dep.", tiempo: "4 meses" },
+              ].map((p, i) => (
+                <motion.div
+                  key={p.nombre}
+                  {...fade(i * 0.1)}
+                >
+                  <Link
+                    href="/desarrollador"
+                    className="bg-background p-6 md:p-7 flex flex-col gap-4 group hover:bg-card transition-colors duration-300 h-full cursor-pointer block"
+                  >
+                    <div>
+                      <p className="font-serif text-base text-foreground group-hover:text-primary transition-colors duration-300 leading-snug">{p.nombre}</p>
+                      <p className="font-sans text-[10px] text-primary/50 tracking-[0.2em] uppercase mt-0.5">{p.colonia}</p>
+                    </div>
+                    <div className="flex items-end justify-between mt-auto pt-3 border-t border-primary/10">
+                      <div>
+                        <p className="font-sans text-[9px] text-foreground/25 tracking-[0.2em] uppercase mb-0.5">Unidades</p>
+                        <p className="font-sans text-sm text-foreground/65">{p.deps}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-sans text-[9px] text-foreground/25 tracking-[0.2em] uppercase mb-0.5">Comercialización</p>
+                        <p className="font-sans text-sm text-foreground/65">{p.tiempo}</p>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
