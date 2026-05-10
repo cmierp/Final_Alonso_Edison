@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import CTABanner from "@/components/CTABanner";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import { motion } from "framer-motion";
 
 const objetivos = [
@@ -204,23 +205,8 @@ export default function DesarrolladorPage() {
               {...fade(i * 0.1)}
               className="bg-background"
             >
-              {/* Before/After placeholder */}
-              <div className="grid grid-cols-2 gap-px bg-primary/10">
-                <div
-                  className="aspect-[4/3] flex flex-col items-center justify-center gap-2 p-4"
-                  style={{ background: "hsl(30 15% 7%)" }}
-                >
-                  <p className="font-sans text-[9px] text-foreground/20 tracking-[0.25em] uppercase">Antes</p>
-                  <div className="w-8 h-px bg-primary/20" />
-                </div>
-                <div
-                  className="aspect-[4/3] flex flex-col items-center justify-center gap-2 p-4"
-                  style={{ background: "hsl(39 15% 9%)" }}
-                >
-                  <p className="font-sans text-[9px] text-primary/40 tracking-[0.25em] uppercase">Después</p>
-                  <div className="w-8 h-px bg-primary/40" />
-                </div>
-              </div>
+              {/* Before/After interactive slider */}
+              <BeforeAfterSlider aspectRatio="16/9" />
 
               {/* Info */}
               <div className="p-8">
