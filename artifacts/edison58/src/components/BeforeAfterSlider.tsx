@@ -79,7 +79,7 @@ export default function BeforeAfterSlider({
           <img
             src={beforeSrc}
             alt={beforeLabel}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-contain"
             draggable={false}
           />
         ) : (
@@ -108,7 +108,7 @@ export default function BeforeAfterSlider({
           <img
             src={afterSrc}
             alt={afterLabel}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-contain"
             draggable={false}
           />
         ) : (
