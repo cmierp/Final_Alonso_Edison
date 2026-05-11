@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronDown, Landmark, MapPin, TrendingUp } from "lucide-react";
+import heroBg from "@assets/edison58_(1)_1778461367473.jpg";
 
 const DecoRule = () => (
   <div className="flex items-center justify-center gap-3 my-6">
@@ -57,13 +58,29 @@ export default function Home() {
       {/* ── HERO ── */}
       <section
         className="relative min-h-screen flex flex-col overflow-hidden"
-        style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% 0%, hsl(30 22% 9%) 0%, hsl(30 15% 5%) 55%, hsl(30 10% 3%) 100%)",
-        }}
       >
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-          <div className="deco-pattern absolute inset-0" />
-        </div>
+        {/* Background image */}
+        <img
+          src={heroBg}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        />
+        {/* Layered overlay: dark base + warm gradient to keep text legible */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: [
+              "linear-gradient(to bottom, hsl(30 10% 3% / 0.55) 0%, hsl(30 10% 3% / 0.72) 50%, hsl(30 10% 3% / 0.92) 100%)",
+              "linear-gradient(to right, hsl(30 10% 3% / 0.35) 0%, transparent 60%)",
+            ].join(", "),
+          }}
+        />
+        {/* Subtle vignette */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse 110% 80% at 50% 100%, hsl(30 10% 2% / 0.6) 0%, transparent 70%)" }}
+        />
         <div className="absolute left-16 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/20 to-transparent hidden xl:block pointer-events-none" />
         <div className="absolute right-16 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/20 to-transparent hidden xl:block pointer-events-none" />
 
