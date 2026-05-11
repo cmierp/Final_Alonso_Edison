@@ -1,21 +1,21 @@
 import { useRef, useState, useCallback, useEffect } from "react";
 
 interface BeforeAfterSliderProps {
+  beforeSrc?: string;
+  afterSrc?: string;
   beforeLabel?: string;
   afterLabel?: string;
-  beforeBg?: string;
-  afterBg?: string;
   aspectRatio?: string;
 }
 
 export default function BeforeAfterSlider({
+  beforeSrc,
+  afterSrc,
   beforeLabel = "Antes",
   afterLabel = "Después",
-  beforeBg = "hsl(30 10% 8%)",
-  afterBg = "hsl(39 20% 11%)",
-  aspectRatio = "4/3",
+  aspectRatio = "16/9",
 }: BeforeAfterSliderProps) {
-  const [pos, setPos] = useState(50); // percentage 0–100
+  const [pos, setPos] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
@@ -26,7 +26,6 @@ export default function BeforeAfterSlider({
     setPos(Math.min(Math.max(raw, 2), 98));
   }, []);
 
-  // Mouse
   const onMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
     dragging.current = true;
@@ -38,7 +37,6 @@ export default function BeforeAfterSlider({
   }, [updatePos]);
   const onMouseUp = useCallback(() => { dragging.current = false; }, []);
 
-  // Touch
   const onTouchStart = (e: React.TouchEvent) => {
     dragging.current = true;
     updatePos(e.touches[0].clientX);
@@ -63,7 +61,6 @@ export default function BeforeAfterSlider({
     };
   }, [onMouseMove, onMouseUp, onTouchMove, onTouchEnd]);
 
-  // Also allow clicking anywhere on the container to jump the handle
   const onContainerClick = (e: React.MouseEvent) => {
     if (dragging.current) return;
     updatePos(e.clientX);
@@ -76,48 +73,56 @@ export default function BeforeAfterSlider({
       style={{ aspectRatio }}
       onClick={onContainerClick}
     >
-      {/* BEFORE — full width, clipped on the right */}
-      <div
-        className="absolute inset-0 flex items-end justify-start p-4"
-        style={{ background: beforeBg }}
-      >
-        {/* Placeholder cross-hatch pattern */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hatch-b" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="20" stroke="hsl(39 46% 61%)" strokeWidth="0.8"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hatch-b)"/>
-        </svg>
+      {/* BEFORE — full width */}
+      <div className="absolute inset-0 flex items-end justify-start p-3">
+        {beforeSrc ? (
+          <img
+            src={beforeSrc}
+            alt={beforeLabel}
+            className="absolute inset-0 w-full h-full object-cover"
+            draggable={false}
+          />
+        ) : (
+          <div className="absolute inset-0" style={{ background: "hsl(30 10% 8%)" }} />
+        )}
         <span
-          className="relative font-sans text-[9px] tracking-[0.28em] uppercase text-foreground/25 px-2.5 py-1 border border-foreground/10"
-          style={{ pointerEvents: "none" }}
+          className="relative z-10 font-sans text-[9px] tracking-[0.28em] uppercase px-2.5 py-1 border"
+          style={{
+            color: "rgba(255,255,255,0.55)",
+            borderColor: "rgba(255,255,255,0.18)",
+            background: "rgba(0,0,0,0.45)",
+            backdropFilter: "blur(4px)",
+            pointerEvents: "none",
+          }}
         >
           {beforeLabel}
         </span>
       </div>
 
-      {/* AFTER — clipped on the left using clipPath */}
+      {/* AFTER — clipped from the left */}
       <div
-        className="absolute inset-0 flex items-end justify-end p-4"
-        style={{
-          background: afterBg,
-          clipPath: `inset(0 0 0 ${pos}%)`,
-        }}
+        className="absolute inset-0 flex items-end justify-end p-3"
+        style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
       >
-        {/* Placeholder dot grid */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.05]" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="dots-a" width="16" height="16" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1" fill="hsl(39 46% 61%)"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#dots-a)"/>
-        </svg>
+        {afterSrc ? (
+          <img
+            src={afterSrc}
+            alt={afterLabel}
+            className="absolute inset-0 w-full h-full object-cover"
+            draggable={false}
+          />
+        ) : (
+          <div className="absolute inset-0" style={{ background: "hsl(39 20% 11%)" }} />
+        )}
         <span
-          className="relative font-sans text-[9px] tracking-[0.28em] uppercase text-primary/60 px-2.5 py-1 border border-primary/20"
-          style={{ pointerEvents: "none" }}
+          className="relative z-10 font-sans text-[9px] tracking-[0.28em] uppercase px-2.5 py-1 border"
+          style={{
+            color: "hsl(39 46% 61% / 0.9)",
+            borderColor: "hsl(39 46% 61% / 0.35)",
+            background: "rgba(0,0,0,0.45)",
+            backdropFilter: "blur(4px)",
+            pointerEvents: "none",
+          }}
         >
           {afterLabel}
         </span>
@@ -125,40 +130,42 @@ export default function BeforeAfterSlider({
 
       {/* Divider line */}
       <div
-        className="absolute top-0 bottom-0 w-px bg-primary/70 pointer-events-none"
-        style={{ left: `${pos}%` }}
+        className="absolute top-0 bottom-0 w-px pointer-events-none"
+        style={{
+          left: `${pos}%`,
+          background: "hsl(39 46% 61% / 0.8)",
+          boxShadow: "0 0 8px hsl(39 46% 61% / 0.4)",
+        }}
       />
 
       {/* Handle */}
       <div
-        className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 flex items-center justify-center"
+        className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 flex items-center justify-center"
         style={{ left: `${pos}%` }}
         onMouseDown={onMouseDown}
         onTouchStart={onTouchStart}
       >
-        {/* Glow */}
         <div
-          className="absolute w-10 h-10 rounded-full"
-          style={{ background: "hsl(39 46% 61% / 0.12)", filter: "blur(6px)" }}
+          className="absolute w-12 h-12 rounded-full"
+          style={{ background: "hsl(39 46% 61% / 0.15)", filter: "blur(8px)" }}
         />
-        {/* Circle */}
         <div
-          className="relative w-9 h-9 rounded-full border border-primary/80 flex items-center justify-center gap-1 cursor-col-resize"
-          style={{ background: "hsl(30 15% 6% / 0.95)", backdropFilter: "blur(4px)" }}
+          className="relative w-9 h-9 rounded-full border border-primary flex items-center justify-center cursor-col-resize"
+          style={{
+            background: "hsl(30 15% 5% / 0.92)",
+            backdropFilter: "blur(6px)",
+            boxShadow: "0 0 0 1px hsl(39 46% 61% / 0.2), 0 4px 16px rgba(0,0,0,0.5)",
+          }}
         >
-          {/* Chevrons */}
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="flex-shrink-0">
-            <path d="M5 4L2 7L5 10" stroke="hsl(39 46% 61%)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M9 4L12 7L9 10" stroke="hsl(39 46% 61%)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M5 4L2 7L5 10" stroke="hsl(39 46% 61%)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M9 4L12 7L9 10" stroke="hsl(39 46% 61%)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
       </div>
 
-      {/* Hint text — visible only on first render, fades out */}
-      <div
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none"
-        style={{ opacity: 0.38 }}
-      >
+      {/* Hint */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none" style={{ opacity: 0.5 }}>
         <p className="font-sans text-[8px] tracking-[0.3em] uppercase text-primary whitespace-nowrap">
           Arrastrar
         </p>

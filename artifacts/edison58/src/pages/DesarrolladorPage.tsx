@@ -3,6 +3,15 @@ import CTABanner from "@/components/CTABanner";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import { motion } from "framer-motion";
 
+import antesGeorgia from "@assets/antesgeorgia_1778460743847.jpg";
+import despuesGeorgia from "@assets/despuesgeorgia_1778460743848.jpg";
+import antesMancera from "@assets/antesmancera_1778460743847.jpg";
+import despuesMancera from "@assets/despuesmancera_1778460743848.jpg";
+import antesBuenavista from "@assets/antesbuenvista_1778460743846.jpg";
+import despuesBuenavista from "@assets/despuesbuenavista_1778460743848.jpg";
+import antesMitla from "@assets/antesmitla_1778460743848.jpg";
+import despuesMitla from "@assets/despuesmitla_1778460743849.jpg";
+
 const objetivos = [
   "Mejorar el entorno urbano",
   "Generar plusvalía en las zonas de intervención",
@@ -27,6 +36,8 @@ const proyectos = [
     departamentos: 12,
     comercializacion: "4 meses",
     absorcion: "3 dep / mes",
+    antes: antesGeorgia,
+    despues: despuesGeorgia,
   },
   {
     nombre: "Gabriel Mancera",
@@ -34,6 +45,8 @@ const proyectos = [
     departamentos: 8,
     comercializacion: "3 meses",
     absorcion: "2.6 dep / mes",
+    antes: antesMancera,
+    despues: despuesMancera,
   },
   {
     nombre: "Orozco y Berra",
@@ -41,6 +54,8 @@ const proyectos = [
     departamentos: 15,
     comercializacion: "5 meses",
     absorcion: "3 dep / mes",
+    antes: antesBuenavista,
+    despues: despuesBuenavista,
   },
   {
     nombre: "Mitla",
@@ -48,6 +63,8 @@ const proyectos = [
     departamentos: 10,
     comercializacion: "4 meses",
     absorcion: "2.5 dep / mes",
+    antes: antesMitla,
+    despues: despuesMitla,
   },
 ];
 
@@ -194,7 +211,7 @@ export default function DesarrolladorPage() {
             Proyectos entregados
           </h2>
           <p className="font-sans text-sm text-foreground/40 max-w-lg leading-relaxed">
-            Una muestra de los desarrollos inmobiliarios completados, con resultados de comercialización y absorción de mercado.
+            Una muestra de los desarrollos inmobiliarios completados. Arrastra la barra para comparar el estado original y el resultado final.
           </p>
         </div>
 
@@ -205,16 +222,17 @@ export default function DesarrolladorPage() {
               {...fade(i * 0.1)}
               className="bg-background"
             >
-              {/* Before/After interactive slider */}
-              <BeforeAfterSlider aspectRatio="16/9" />
+              <BeforeAfterSlider
+                beforeSrc={p.antes}
+                afterSrc={p.despues}
+                aspectRatio="4/3"
+              />
 
               {/* Info */}
               <div className="p-8">
-                <div className="flex items-start justify-between mb-5">
-                  <div>
-                    <h3 className="font-serif text-xl text-foreground">{p.nombre}</h3>
-                    <p className="font-sans text-xs text-primary tracking-[0.18em] uppercase mt-0.5">{p.colonia}</p>
-                  </div>
+                <div className="mb-5">
+                  <h3 className="font-serif text-xl text-foreground">{p.nombre}</h3>
+                  <p className="font-sans text-xs text-primary tracking-[0.18em] uppercase mt-0.5">{p.colonia}</p>
                 </div>
                 <div className="grid grid-cols-3 gap-4">
                   {[
@@ -232,10 +250,6 @@ export default function DesarrolladorPage() {
             </motion.div>
           ))}
         </div>
-
-        <p className="font-sans text-xs text-foreground/20 text-center mt-6">
-          Los datos de comercialización son referenciales. Los renders antes/después serán reemplazados por imágenes reales del proyecto.
-        </p>
       </section>
 
       <CTABanner
