@@ -32,9 +32,9 @@ export default function ContactoPage() {
                 <MessageCircle size={24} className="text-primary" strokeWidth={1} />
               </div>
               <p className="font-sans text-xs text-primary tracking-[0.3em] uppercase mb-3">WhatsApp</p>
-              <p className="font-serif text-2xl md:text-3xl text-foreground mb-3">Respuesta inmediata</p>
-              <p className="font-sans text-sm text-foreground/45 leading-relaxed mb-1">+52 55 1234 5678</p>
-              <p className="font-sans text-xs text-foreground/25">Lunes a sábado · 9:00 am – 7:00 pm</p>
+              <p className="font-serif text-2xl md:text-3xl text-white mb-3">Respuesta inmediata</p>
+              <p className="font-sans text-sm text-white/80 leading-relaxed mb-1">+52 55 1234 5678</p>
+              <p className="font-sans text-xs text-white/55">Lunes a sábado · 9:00 am – 7:00 pm</p>
             </div>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20Edison%2058`}
@@ -55,9 +55,9 @@ export default function ContactoPage() {
                 <Mail size={24} className="text-primary" strokeWidth={1} />
               </div>
               <p className="font-sans text-xs text-primary tracking-[0.3em] uppercase mb-3">Correo electrónico</p>
-              <p className="font-serif text-2xl md:text-3xl text-foreground mb-3">Escríbenos</p>
-              <p className="font-sans text-sm text-foreground/45 leading-relaxed mb-1">{EMAIL}</p>
-              <p className="font-sans text-xs text-foreground/25">Respondemos en menos de 24 horas</p>
+              <p className="font-serif text-2xl md:text-3xl text-white mb-3">Escríbenos</p>
+              <p className="font-sans text-sm text-white/80 leading-relaxed mb-1">{EMAIL}</p>
+              <p className="font-sans text-xs text-white/55">Respondemos en menos de 24 horas</p>
             </div>
             <a
               href={`mailto:${EMAIL}`}
@@ -77,8 +77,8 @@ export default function ContactoPage() {
               <Phone size={16} className="text-primary/55" strokeWidth={1} />
             </div>
             <div>
-              <p className="font-sans text-[10px] text-primary/50 tracking-[0.25em] uppercase mb-2">Teléfono</p>
-              <p className="font-sans text-sm text-foreground/70">+52 55 1234 5678</p>
+              <p className="font-sans text-[10px] text-primary/60 tracking-[0.25em] uppercase mb-2">Teléfono</p>
+              <p className="font-sans text-sm text-white/85">+52 55 1234 5678</p>
             </div>
           </motion.div>
 
@@ -87,9 +87,9 @@ export default function ContactoPage() {
               <MapPin size={16} className="text-primary/55" strokeWidth={1} />
             </div>
             <div>
-              <p className="font-sans text-[10px] text-primary/50 tracking-[0.25em] uppercase mb-2">Ubicación</p>
-              <p className="font-sans text-sm text-foreground/70">Calle Edison 58, Col. Tabacalera</p>
-              <p className="font-sans text-xs text-foreground/35 mt-0.5">Alcaldía Cuauhtémoc · CDMX · C.P. 06030</p>
+              <p className="font-sans text-[10px] text-primary/60 tracking-[0.25em] uppercase mb-2">Ubicación</p>
+              <p className="font-sans text-sm text-white/85">Calle Edison 58, Col. Tabacalera</p>
+              <p className="font-sans text-xs text-white/55 mt-0.5">Alcaldía Cuauhtémoc · CDMX · C.P. 06030</p>
             </div>
           </motion.div>
 
@@ -98,16 +98,16 @@ export default function ContactoPage() {
               <Clock size={16} className="text-primary/55" strokeWidth={1} />
             </div>
             <div>
-              <p className="font-sans text-[10px] text-primary/50 tracking-[0.25em] uppercase mb-2">Horario de atención</p>
-              <p className="font-sans text-sm text-foreground/70">Lunes – Sábado</p>
-              <p className="font-sans text-xs text-foreground/35 mt-0.5">9:00 am – 7:00 pm</p>
+              <p className="font-sans text-[10px] text-primary/60 tracking-[0.25em] uppercase mb-2">Horario de atención</p>
+              <p className="font-sans text-sm text-white/85">Lunes – Sábado</p>
+              <p className="font-sans text-xs text-white/55 mt-0.5">9:00 am – 7:00 pm</p>
             </div>
           </motion.div>
         </div>
 
         {/* Disclaimer */}
         <motion.div {...fade(0.3)} className="border border-primary/10 p-8 text-center">
-          <p className="font-sans text-xs text-foreground/30 leading-relaxed max-w-lg mx-auto">
+          <p className="font-sans text-xs text-white/50 leading-relaxed max-w-lg mx-auto">
             El primer contacto es sin compromiso. Nuestro equipo de asesores está disponible para acompañarte desde la primera consulta hasta la firma.
           </p>
         </motion.div>
