@@ -6,6 +6,7 @@ interface BeforeAfterSliderProps {
   beforeLabel?: string;
   afterLabel?: string;
   aspectRatio?: string;
+  maxHeight?: string;
 }
 
 export default function BeforeAfterSlider({
@@ -14,6 +15,7 @@ export default function BeforeAfterSlider({
   beforeLabel = "Antes",
   afterLabel = "Después",
   aspectRatio = "16/9",
+  maxHeight,
 }: BeforeAfterSliderProps) {
   const [pos, setPos] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -70,7 +72,7 @@ export default function BeforeAfterSlider({
     <div
       ref={containerRef}
       className="relative w-full select-none overflow-hidden cursor-col-resize"
-      style={{ aspectRatio }}
+      style={{ aspectRatio, maxHeight }}
       onClick={onContainerClick}
     >
       {/* BEFORE — full width */}

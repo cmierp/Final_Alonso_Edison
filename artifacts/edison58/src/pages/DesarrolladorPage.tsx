@@ -226,6 +226,7 @@ export default function DesarrolladorPage() {
                 beforeSrc={p.antes}
                 afterSrc={p.despues}
                 aspectRatio="4/3"
+                maxHeight="240px"
               />
 
               {/* Info */}
