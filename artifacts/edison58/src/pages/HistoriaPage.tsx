@@ -49,10 +49,10 @@ export default function HistoriaPage() {
                 Teodoro Kunhardt<br />
                 <span className="text-primary">&amp; Joaquín Capilla</span>
               </h2>
-              <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-6">
+              <p className="font-sans text-sm text-white/78 leading-relaxed mb-6">
                 Maestros de la arquitectura mexicana, Teodoro Kunhardt y Joaquín Capilla son los autores de algunas de las obras más significativas del Art Déco y el Neogótico Civil en México durante los siglos XIX y XX.
               </p>
-              <p className="font-sans text-sm text-foreground/55 leading-relaxed">
+              <p className="font-sans text-sm text-white/78 leading-relaxed">
                 Su trabajo define el carácter visual e histórico del México urbano moderno. Cada uno de sus edificios es un documento arquitectónico vivo que comunica la cultura, los valores estéticos y las aspiraciones de su época.
               </p>
             </div>
@@ -62,8 +62,8 @@ export default function HistoriaPage() {
                 style={{ background: "hsl(30 15% 7%)" }}
               >
                 <div className="text-center p-6">
-                  <p className="font-sans text-xs text-foreground/20 tracking-widest uppercase mb-2">Retrato / Archivo</p>
-                  <p className="font-serif text-sm text-foreground/10">Imagen histórica</p>
+                  <p className="font-sans text-xs text-white/45 tracking-widest uppercase mb-2">Retrato / Archivo</p>
+                  <p className="font-serif text-sm text-white/35">Imagen histórica</p>
                 </div>
               </div>
               <div className="border border-primary/30 px-6 py-4 flex items-center gap-4">
@@ -101,8 +101,8 @@ export default function HistoriaPage() {
                   className={`h-36 md:h-full border flex items-center justify-center ${obra.highlight ? "border-primary/30 bg-primary/5" : "border-primary/10 bg-background/50"}`}
                 >
                   <div className="text-center p-4">
-                    <p className="font-sans text-xs text-foreground/20 tracking-widest uppercase mb-1">Imagen</p>
-                    <p className="font-sans text-xs text-foreground/10">Archivo Histórico</p>
+                    <p className="font-sans text-xs text-white/45 tracking-widest uppercase mb-1">Imagen</p>
+                    <p className="font-sans text-xs text-white/35">Archivo Histórico</p>
                   </div>
                 </div>
               </div>
@@ -111,7 +111,7 @@ export default function HistoriaPage() {
               <div className="flex-1">
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1">{obra.name}</h3>
                 <p className="font-sans text-xs text-primary tracking-[0.2em] uppercase mb-5">{obra.subtitle}</p>
-                <p className="font-sans text-sm text-foreground/55 leading-relaxed">{obra.desc}</p>
+                <p className="font-sans text-sm text-white/78 leading-relaxed">{obra.desc}</p>
               </div>
             </motion.div>
           ))}
@@ -128,13 +128,13 @@ export default function HistoriaPage() {
                 El Art Déco en<br />
                 <span className="text-primary">la Ciudad de México</span>
               </h2>
-              <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
+              <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
                 El Art Déco llegó a México en los años veinte del siglo pasado, de la mano de una generación de arquitectos que habían estudiado en Europa y traían consigo una visión nueva de la modernidad. La Ciudad de México se convirtió en el escenario privilegiado para esta expresión de elegancia geométrica y lujo sobrio.
               </p>
-              <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
+              <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
                 La Colonia Tabacalera fue uno de los barrios favoritos de esta arquitectura. Sus calles conservan hasta hoy una concentración notable de edificios Art Déco que hacen de este barrio un referente del patrimonio urbano de la CDMX.
               </p>
-              <p className="font-sans text-sm text-foreground/55 leading-relaxed">
+              <p className="font-sans text-sm text-white/78 leading-relaxed">
                 Edison 58 no es un edificio del pasado que se conserva. Es un edificio del pasado que se activa para el futuro.
               </p>
             </div>
@@ -147,7 +147,7 @@ export default function HistoriaPage() {
                   <rect x="20" y="20" width="20" height="20" transform="rotate(45 30 30)" stroke="hsl(39 46% 61%)" strokeWidth="1" fill="none"/>
                   <rect x="10" y="10" width="40" height="40" transform="rotate(45 30 30)" stroke="hsl(39 46% 61%)" strokeWidth="0.5" fill="none"/>
                 </svg>
-                <p className="font-sans text-xs text-foreground/15 tracking-widest uppercase">Imagen / Archivo Histórico</p>
+                <p className="font-sans text-xs text-white/40 tracking-widest uppercase">Imagen / Archivo Histórico</p>
                 <p className="font-serif text-sm text-foreground/8 mt-2">Colonia Tabacalera, CDMX</p>
               </div>
             </div>

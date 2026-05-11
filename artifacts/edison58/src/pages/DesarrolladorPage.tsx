@@ -96,13 +96,13 @@ export default function DesarrolladorPage() {
             <h2 className="font-serif text-2xl md:text-3xl text-foreground mb-6 leading-snug">
               Tres décadas transformando la ciudad
             </h2>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
               Somos un grupo inmobiliario especializado en identificar y transformar edificios en las zonas más céntricas y singulares de la Ciudad de México. Cada proyecto que emprendemos genera valor real para habitantes e inversionistas.
             </p>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
               Somos conscientes de la urgente necesidad de vivienda en el país. Por eso cada intervención está orientada a transformar espacios existentes, mejorar el entorno y crear patrimonio duradero.
             </p>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed">
+            <p className="font-sans text-sm text-white/78 leading-relaxed">
               No construimos solo metros cuadrados. Construimos identidad urbana, valor patrimonial y oportunidades de vida.
             </p>
           </motion.div>
@@ -115,14 +115,14 @@ export default function DesarrolladorPage() {
             <h2 className="font-serif text-2xl md:text-3xl text-foreground mb-6 leading-snug">
               Ingeniería de obra con visión estratégica
             </h2>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
               BFC Arquitectos es un equipo de profesionales con experiencia nacional e internacional en coordinación, supervisión y administración de obras medianas y grandes.
             </p>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-6">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-6">
               Aplicamos herramientas y metodologías propias para ejecutar proyectos con objetivos claros de tiempo, costo y calidad.
             </p>
             <div className="border border-primary/20 p-6">
-              <p className="font-sans text-xs text-foreground/35 tracking-[0.2em] uppercase mb-4">Sistema de Control</p>
+              <p className="font-sans text-xs text-white/60 tracking-[0.2em] uppercase mb-4">Sistema de Control</p>
               <div className="space-y-2.5">
                 {[
                   "Coordinación y supervisión de obra",
@@ -132,7 +132,7 @@ export default function DesarrolladorPage() {
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-3">
                     <div className="w-1 h-1 bg-primary flex-shrink-0 mt-1.5" />
-                    <p className="font-sans text-xs text-foreground/55">{item}</p>
+                    <p className="font-sans text-xs text-white/78">{item}</p>
                   </div>
                 ))}
               </div>
@@ -149,7 +149,7 @@ export default function DesarrolladorPage() {
               <span className="text-primary">Mejorar ciudades.</span><br />
               Crear valor.
             </h2>
-            <p className="font-sans text-sm text-foreground/50 leading-relaxed">
+            <p className="font-sans text-sm text-white/75 leading-relaxed">
               Cada proyecto es una oportunidad de devolver a la ciudad un espacio con dignidad, función y belleza. Nuestros objetivos no son solo empresariales — son urbanos y sociales.
             </p>
           </motion.div>
@@ -164,7 +164,7 @@ export default function DesarrolladorPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="w-px h-4 bg-primary/15 flex-shrink-0" />
-                <p className="font-sans text-sm text-foreground/60 group-hover:text-foreground/85 transition-colors">{obj}</p>
+                <p className="font-sans text-sm text-white/80 group-hover:text-white/85 transition-colors">{obj}</p>
               </motion.div>
             ))}
           </div>
@@ -195,8 +195,8 @@ export default function DesarrolladorPage() {
                   {m.value}
                 </p>
                 <div className="w-6 h-px bg-primary/40 mx-auto mb-4" />
-                <p className="font-sans text-xs text-foreground/70 font-medium tracking-wide mb-2 leading-snug">{m.label}</p>
-                <p className="font-sans text-xs text-foreground/30 leading-relaxed">{m.detail}</p>
+                <p className="font-sans text-xs text-white/85 font-medium tracking-wide mb-2 leading-snug">{m.label}</p>
+                <p className="font-sans text-xs text-white/55 leading-relaxed">{m.detail}</p>
               </motion.div>
             ))}
           </div>
@@ -210,7 +210,7 @@ export default function DesarrolladorPage() {
           <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
             Proyectos entregados
           </h2>
-          <p className="font-sans text-sm text-foreground/40 max-w-lg leading-relaxed">
+          <p className="font-sans text-sm text-white/65 max-w-lg leading-relaxed">
             Una muestra de los desarrollos inmobiliarios completados. Arrastra la barra para comparar el estado original y el resultado final.
           </p>
         </div>
@@ -243,7 +243,7 @@ export default function DesarrolladorPage() {
                   ].map(({ k, v }) => (
                     <div key={k}>
                       <p className="font-sans text-[10px] text-primary/40 tracking-[0.18em] uppercase mb-1">{k}</p>
-                      <p className="font-sans text-sm text-foreground/70">{v}</p>
+                      <p className="font-sans text-sm text-white/85">{v}</p>
                     </div>
                   ))}
                 </div>

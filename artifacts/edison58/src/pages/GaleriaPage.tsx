@@ -55,7 +55,7 @@ export default function GaleriaPage() {
               key={cat}
               onClick={() => setActiveCategory(cat)}
               data-testid={`filter-${cat}`}
-              className={`px-6 py-3 font-sans text-xs tracking-[0.2em] uppercase whitespace-nowrap transition-all duration-300 ${activeCategory === cat ? "bg-primary text-primary-foreground" : "bg-card text-foreground/40 hover:text-foreground/70"}`}
+              className={`px-6 py-3 font-sans text-xs tracking-[0.2em] uppercase whitespace-nowrap transition-all duration-300 ${activeCategory === cat ? "bg-primary text-primary-foreground" : "bg-card text-white/65 hover:text-white/85"}`}
             >
               {cat}
             </button>
@@ -88,13 +88,13 @@ export default function GaleriaPage() {
                 <p className="font-serif text-sm text-foreground">{item.label}</p>
               </div>
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background/70 to-transparent opacity-60 group-hover:opacity-0 transition-opacity duration-300">
-                <p className="font-sans text-xs text-foreground/40 tracking-widest uppercase truncate">{item.label}</p>
+                <p className="font-sans text-xs text-white/65 tracking-widest uppercase truncate">{item.label}</p>
               </div>
             </motion.div>
           ))}
         </motion.div>
 
-        <p className="font-sans text-xs text-foreground/20 text-center mt-6">
+        <p className="font-sans text-xs text-white/45 text-center mt-6">
           Imágenes y renders de carácter ilustrativo. Sujetos a actualización.
         </p>
       </section>
@@ -110,7 +110,7 @@ export default function GaleriaPage() {
         >
           <button
             data-testid="button-lightbox-close"
-            className="absolute top-6 right-6 text-foreground/40 hover:text-foreground transition-colors p-2"
+            className="absolute top-6 right-6 text-white/65 hover:text-foreground transition-colors p-2"
             onClick={() => setLightbox(null)}
           >
             <X size={24} />
@@ -119,7 +119,7 @@ export default function GaleriaPage() {
           {currentIndex > 0 && (
             <button
               data-testid="button-lightbox-prev"
-              className="absolute left-4 md:left-8 text-foreground/40 hover:text-primary transition-colors p-2"
+              className="absolute left-4 md:left-8 text-white/65 hover:text-primary transition-colors p-2"
               onClick={(e) => { e.stopPropagation(); prev(); }}
             >
               <ChevronLeft size={32} />
@@ -129,7 +129,7 @@ export default function GaleriaPage() {
           {currentIndex < filtered.length - 1 && (
             <button
               data-testid="button-lightbox-next"
-              className="absolute right-4 md:right-8 text-foreground/40 hover:text-primary transition-colors p-2"
+              className="absolute right-4 md:right-8 text-white/65 hover:text-primary transition-colors p-2"
               onClick={(e) => { e.stopPropagation(); next(); }}
             >
               <ChevronRight size={32} />
@@ -145,7 +145,7 @@ export default function GaleriaPage() {
               style={{ background: "linear-gradient(135deg, hsl(30 15% 8%), hsl(39 20% 12%))" }}
             >
               <div className="text-center p-8">
-                <p className="font-serif text-2xl text-foreground/15 mb-2">
+                <p className="font-serif text-2xl text-white/40 mb-2">
                   {filtered[currentIndex]?.label}
                 </p>
               </div>
@@ -153,10 +153,10 @@ export default function GaleriaPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-sans text-xs text-primary uppercase tracking-[0.2em] mb-1">{filtered[currentIndex]?.category}</p>
-                <p className="font-serif text-base text-foreground/70">{filtered[currentIndex]?.label}</p>
-                <p className="font-sans text-xs text-foreground/35 mt-1">{filtered[currentIndex]?.desc}</p>
+                <p className="font-serif text-base text-white/85">{filtered[currentIndex]?.label}</p>
+                <p className="font-sans text-xs text-white/60 mt-1">{filtered[currentIndex]?.desc}</p>
               </div>
-              <p className="font-sans text-xs text-foreground/25">{currentIndex + 1} / {filtered.length}</p>
+              <p className="font-sans text-xs text-white/50">{currentIndex + 1} / {filtered.length}</p>
             </div>
           </div>
         </motion.div>

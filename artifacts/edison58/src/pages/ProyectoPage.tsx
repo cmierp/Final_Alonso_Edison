@@ -86,13 +86,13 @@ export default function ProyectoPage() {
             <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6 leading-tight">
               Un edificio que habla<br />por sí mismo
             </h2>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
               Edison 58 es un edificio con valor histórico y arquitectónico ubicado en la Colonia Tabacalera. Diseñado por los reconocidos arquitectos Teodoro Kunhardt y Joaquín Capilla, forma parte del patrimonio catalogado por el INBA e INAH.
             </p>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-5">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
               La intervención conserva los elementos Art Déco originales mientras incorpora estándares contemporáneos de habitabilidad y confort.
             </p>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed">
+            <p className="font-sans text-sm text-white/78 leading-relaxed">
               El resultado: 11 unidades únicas para habitar o invertir en un inmueble con identidad en una zona que combina el valor del pasado con las oportunidades del presente.
             </p>
           </motion.div>
@@ -112,7 +112,7 @@ export default function ProyectoPage() {
             ].map((item) => (
               <div key={item.label} className="flex gap-6 py-4 border-b border-primary/10">
                 <span className="font-sans text-xs text-primary/60 tracking-wide uppercase w-36 flex-shrink-0 pt-0.5">{item.label}</span>
-                <span className="font-sans text-sm text-foreground/70">{item.value}</span>
+                <span className="font-sans text-sm text-white/85">{item.value}</span>
               </div>
             ))}
           </motion.div>
@@ -129,7 +129,7 @@ export default function ProyectoPage() {
                 className="bg-background p-6 flex items-start gap-4"
               >
                 <div className="w-1.5 h-1.5 bg-primary flex-shrink-0 mt-1.5" />
-                <p className="font-sans text-sm text-foreground/60 leading-relaxed">{m}</p>
+                <p className="font-sans text-sm text-white/80 leading-relaxed">{m}</p>
               </motion.div>
             ))}
           </div>
@@ -144,7 +144,7 @@ export default function ProyectoPage() {
             <h2 className="font-serif text-3xl md:text-4xl text-foreground">
               11 unidades · 3 tipologías
             </h2>
-            <p className="font-sans text-sm text-foreground/40 mt-4 max-w-lg">
+            <p className="font-sans text-sm text-white/65 mt-4 max-w-lg">
               De 44 a 58 m² habitables, más terrazas y roof gardens privativos según tipología.
             </p>
           </div>
@@ -174,13 +174,13 @@ export default function ProyectoPage() {
                   <span className="font-serif text-2xl text-primary">{t.unidades}</span>
                 </div>
                 <div className="bg-background px-5 py-5 flex items-center">
-                  <span className="font-sans text-sm text-foreground/65">{t.recamaras}</span>
+                  <span className="font-sans text-sm text-white/82">{t.recamaras}</span>
                 </div>
                 <div className="bg-background px-5 py-5 flex items-center">
-                  <span className="font-sans text-sm text-foreground/65">{t.banos}</span>
+                  <span className="font-sans text-sm text-white/82">{t.banos}</span>
                 </div>
                 <div className="bg-background px-5 py-5 flex items-center">
-                  <span className="font-sans text-sm text-foreground/65">{t.area}</span>
+                  <span className="font-sans text-sm text-white/82">{t.area}</span>
                 </div>
                 <div className="bg-background px-5 py-5 flex items-center">
                   <span className="font-sans text-xs text-primary tracking-[0.15em] uppercase">{t.estado}</span>
@@ -204,7 +204,7 @@ export default function ProyectoPage() {
                   ].map(({ k, v }) => (
                     <div key={k}>
                       <p className="font-sans text-[10px] text-primary/50 tracking-[0.2em] uppercase mb-0.5">{k}</p>
-                      <p className="font-sans text-sm text-foreground/70">{v}</p>
+                      <p className="font-sans text-sm text-white/85">{v}</p>
                     </div>
                   ))}
                 </div>
@@ -215,7 +215,7 @@ export default function ProyectoPage() {
             ))}
           </div>
 
-          <p className="font-sans text-xs text-foreground/20 text-center">
+          <p className="font-sans text-xs text-white/45 text-center">
             Precios y condiciones de adquisición disponibles a solicitud. Contacta a nuestros asesores.
           </p>
 
@@ -239,10 +239,10 @@ export default function ProyectoPage() {
               Tabacalera,<br />
               <span className="text-primary">el corazón de la CDMX</span>
             </h2>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed mb-6">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-6">
               La Colonia Tabacalera concentra lo mejor de la vida urbana en Ciudad de México: patrimonio histórico, conectividad excepcional, museos, corporativos, gastronomía y servicios. Una zona con valor urbano probado y tendencia de revalorización sostenida.
             </p>
-            <p className="font-sans text-sm text-foreground/55 leading-relaxed">
+            <p className="font-sans text-sm text-white/78 leading-relaxed">
               Edison 58 se encuentra en el centro de todo esto, a pasos de Reforma, el Monumento a la Revolución y el Frontón México.
             </p>
           </motion.div>
@@ -253,7 +253,7 @@ export default function ProyectoPage() {
               {puntosCercanos.map((punto) => (
                 <div key={punto} className="bg-background px-5 py-4 flex items-center gap-3">
                   <MapPin size={12} className="text-primary/50 flex-shrink-0" strokeWidth={1.5} />
-                  <p className="font-sans text-xs text-foreground/60">{punto}</p>
+                  <p className="font-sans text-xs text-white/80">{punto}</p>
                 </div>
               ))}
             </div>
@@ -269,7 +269,7 @@ export default function ProyectoPage() {
             <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
               Potencial patrimonial
             </h2>
-            <p className="font-sans text-sm text-foreground/40 max-w-md mx-auto leading-relaxed">
+            <p className="font-sans text-sm text-white/65 max-w-md mx-auto leading-relaxed">
               Invertir en Edison 58 es posicionarse en una zona de alta demanda y oferta limitada, con un activo que combina historia, diseño y ubicación.
             </p>
           </div>
@@ -283,7 +283,7 @@ export default function ProyectoPage() {
               >
                 <div className="w-10 h-px bg-primary/40 mb-8" />
                 <h3 className="font-serif text-xl text-foreground mb-4">{p.label}</h3>
-                <p className="font-sans text-sm text-foreground/50 leading-relaxed">{p.desc}</p>
+                <p className="font-sans text-sm text-white/75 leading-relaxed">{p.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -298,7 +298,7 @@ export default function ProyectoPage() {
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="font-serif text-2xl md:text-3xl text-primary mb-2">{stat.value}</p>
-                  <p className="font-sans text-xs text-foreground/35 uppercase tracking-wide leading-snug">{stat.label}</p>
+                  <p className="font-sans text-xs text-white/60 uppercase tracking-wide leading-snug">{stat.label}</p>
                 </div>
               ))}
             </div>

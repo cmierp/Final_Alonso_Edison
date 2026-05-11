@@ -51,7 +51,7 @@ export default function PageHeader({ label, title, titleAccent, subtitle }: Page
             )}
           </h1>
           {subtitle && (
-            <p className="font-sans text-sm md:text-base text-foreground/50 max-w-xl mt-6 leading-relaxed">
+            <p className="font-sans text-sm md:text-base text-white/75 max-w-xl mt-6 leading-relaxed">
               {subtitle}
             </p>
           )}

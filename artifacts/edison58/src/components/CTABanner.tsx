@@ -34,7 +34,7 @@ export default function CTABanner({
           transition={{ duration: 0.7 }}
         >
           <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">{title}</h2>
-          <p className="font-sans text-sm text-foreground/50 max-w-md mx-auto leading-relaxed mb-10">{subtitle}</p>
+          <p className="font-sans text-sm text-white/75 max-w-md mx-auto leading-relaxed mb-10">{subtitle}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contacto"

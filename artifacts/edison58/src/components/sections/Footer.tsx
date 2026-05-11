@@ -27,7 +27,7 @@ export default function Footer() {
                 <span className="font-serif text-2xl text-primary tracking-[0.2em]">58</span>
               </div>
             </Link>
-            <p className="font-sans text-xs text-foreground/35 leading-relaxed max-w-xs mb-6">
+            <p className="font-sans text-xs text-white/60 leading-relaxed max-w-xs mb-6">
               Un edificio con legado arquitectónico en la Colonia Tabacalera, transformado para una nueva forma de habitar e invertir en la Ciudad de México.
             </p>
             <div className="border border-primary/15 px-4 py-3 inline-block">
@@ -43,7 +43,7 @@ export default function Footer() {
                 <li key={link.path + link.label}>
                   <Link
                     href={link.path}
-                    className="font-sans text-sm text-foreground/35 hover:text-foreground/70 transition-colors duration-200 cursor-pointer"
+                    className="font-sans text-sm text-white/60 hover:text-white/85 transition-colors duration-200 cursor-pointer"
                   >
                     {link.label}
                   </Link>
@@ -63,20 +63,20 @@ export default function Footer() {
                 className="flex items-center gap-3 group"
               >
                 <MessageCircle size={14} className="text-primary/45 group-hover:text-primary transition-colors duration-200" strokeWidth={1.5} />
-                <span className="font-sans text-sm text-foreground/35 group-hover:text-foreground/65 transition-colors duration-200">+52 55 1234 5678</span>
+                <span className="font-sans text-sm text-white/60 group-hover:text-white/82 transition-colors duration-200">+52 55 1234 5678</span>
               </a>
               <a
                 href={`mailto:${EMAIL}`}
                 className="flex items-center gap-3 group"
               >
                 <Mail size={14} className="text-primary/45 group-hover:text-primary transition-colors duration-200" strokeWidth={1.5} />
-                <span className="font-sans text-sm text-foreground/35 group-hover:text-foreground/65 transition-colors duration-200">{EMAIL}</span>
+                <span className="font-sans text-sm text-white/60 group-hover:text-white/82 transition-colors duration-200">{EMAIL}</span>
               </a>
             </div>
             <div className="space-y-1.5">
-              <p className="font-sans text-xs text-foreground/20">BFC Arquitectos</p>
-              <p className="font-sans text-xs text-foreground/20">Grupo Inmobiliario</p>
-              <p className="font-sans text-xs text-foreground/20">Colonia Tabacalera · CDMX</p>
+              <p className="font-sans text-xs text-white/45">BFC Arquitectos</p>
+              <p className="font-sans text-xs text-white/45">Grupo Inmobiliario</p>
+              <p className="font-sans text-xs text-white/45">Colonia Tabacalera · CDMX</p>
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function Footer() {
           <div className="h-px flex-1 bg-primary/10" />
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-foreground/20 font-sans text-xs">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-white/45 font-sans text-xs">
           <p>© {new Date().getFullYear()} Edison 58 · BFC Arquitectos. Todos los derechos reservados.</p>
           <p>Las imágenes, renders y materiales gráficos son de carácter ilustrativo.</p>
         </div>

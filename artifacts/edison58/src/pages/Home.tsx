@@ -102,7 +102,7 @@ export default function Home() {
             className="w-full max-w-5xl mx-auto"
           >
             <h1
-              className="font-serif leading-none tracking-[0.12em] text-foreground/95"
+              className="font-serif leading-none tracking-[0.12em] text-white/95"
               style={{
                 fontSize: "clamp(2.8rem, 10vw, 8rem)",
                 textShadow: "0 0 80px hsl(39 46% 61% / 0.12)",
@@ -134,7 +134,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.55 }}
-            className="font-serif italic text-foreground/80 max-w-lg mx-auto leading-snug"
+            className="font-serif italic text-white/80 max-w-lg mx-auto leading-snug"
             style={{ fontSize: "clamp(1rem, 2.2vw, 1.35rem)" }}
           >
             "Más que un desarrollo inmobiliario,<br className="hidden sm:block" /> es una declaración de diseño e historia."
@@ -191,7 +191,7 @@ export default function Home() {
             Historia, diseño<br />
             <span className="text-primary">e inversión en un solo lugar.</span>
           </h2>
-          <p className="font-sans text-sm text-foreground/50 max-w-lg mx-auto leading-relaxed">
+          <p className="font-sans text-sm text-white/75 max-w-lg mx-auto leading-relaxed">
             Edison 58 es la recuperación de un edificio Art Déco catalogado en una de las zonas más céntricas de la Ciudad de México — 11 unidades únicas para habitar o invertir.
           </p>
         </div>
@@ -210,7 +210,7 @@ export default function Home() {
                   <div className="h-px w-8 bg-primary/40 mb-6" />
                 </div>
                 <h3 className="font-serif text-xl md:text-2xl text-foreground mb-4">{card.title}</h3>
-                <p className="font-sans text-sm text-foreground/50 leading-relaxed mb-6">{card.desc}</p>
+                <p className="font-sans text-sm text-white/75 leading-relaxed mb-6">{card.desc}</p>
                 <span className="font-sans text-xs text-primary tracking-[0.2em] uppercase group-hover:tracking-[0.3em] transition-all duration-300">
                   Conocer más →
                 </span>
@@ -259,8 +259,8 @@ export default function Home() {
                   {m.value}
                 </p>
                 <div className="w-5 h-px bg-primary/30 mx-auto mb-3 group-hover:w-8 transition-all duration-300" />
-                <p className="font-sans text-xs text-foreground/55 uppercase tracking-[0.18em] leading-snug mb-2">{m.label}</p>
-                <p className="font-sans text-[10px] text-foreground/25 leading-snug">{m.detail}</p>
+                <p className="font-sans text-xs text-white/78 uppercase tracking-[0.18em] leading-snug mb-2">{m.label}</p>
+                <p className="font-sans text-[10px] text-white/50 leading-snug">{m.detail}</p>
               </Link>
             </motion.div>
           ))}
@@ -277,7 +277,7 @@ export default function Home() {
                 Proyectos entregados<br />
                 <span className="text-primary">en zonas céntricas de CDMX</span>
               </h2>
-              <p className="font-sans text-sm text-foreground/45 leading-relaxed mb-8">
+              <p className="font-sans text-sm text-white/70 leading-relaxed mb-8">
                 El equipo detrás de Edison 58 tiene más de 30 años desarrollando proyectos en colonias estratégicas de la Ciudad de México, con resultados probados de comercialización y absorción de mercado.
               </p>
               <Link
@@ -309,12 +309,12 @@ export default function Home() {
                     </div>
                     <div className="flex items-end justify-between mt-auto pt-3 border-t border-primary/10">
                       <div>
-                        <p className="font-sans text-[9px] text-foreground/25 tracking-[0.2em] uppercase mb-0.5">Unidades</p>
-                        <p className="font-sans text-sm text-foreground/65">{p.deps}</p>
+                        <p className="font-sans text-[9px] text-white/50 tracking-[0.2em] uppercase mb-0.5">Unidades</p>
+                        <p className="font-sans text-sm text-white/82">{p.deps}</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-sans text-[9px] text-foreground/25 tracking-[0.2em] uppercase mb-0.5">Comercialización</p>
-                        <p className="font-sans text-sm text-foreground/65">{p.tiempo}</p>
+                        <p className="font-sans text-[9px] text-white/50 tracking-[0.2em] uppercase mb-0.5">Comercialización</p>
+                        <p className="font-sans text-sm text-white/82">{p.tiempo}</p>
                       </div>
                     </div>
                   </Link>
@@ -352,7 +352,7 @@ export default function Home() {
                 <div className="w-6 h-px bg-primary/30 group-hover:w-10 transition-all duration-300 mb-4" />
                 <div>
                   <p className="font-serif text-base text-foreground group-hover:text-primary transition-colors duration-300">{item.label}</p>
-                  <p className="font-sans text-xs text-foreground/30 mt-1">{item.sub}</p>
+                  <p className="font-sans text-xs text-white/55 mt-1">{item.sub}</p>
                 </div>
               </Link>
             ))}

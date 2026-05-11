@@ -48,7 +48,7 @@ export default function Navbar() {
           data-testid="nav-logo"
           className="flex items-center gap-2.5 shrink-0 group"
         >
-          <span className="font-serif tracking-[0.22em] text-[15px] text-foreground/90 group-hover:text-primary transition-colors duration-300">
+          <span className="font-serif tracking-[0.22em] text-[15px] text-white/90 group-hover:text-primary transition-colors duration-300">
             EDISON
           </span>
           <div className="h-[14px] w-px bg-primary/35" />
@@ -65,7 +65,7 @@ export default function Navbar() {
               className={`font-sans text-[10px] tracking-[0.22em] uppercase transition-all duration-200 whitespace-nowrap ${
                 location === link.path
                   ? "text-primary"
-                  : "text-foreground/38 hover:text-foreground/80"
+                  : "text-foreground/38 hover:text-white/80"
               }`}
             >
               {link.label}
@@ -85,7 +85,7 @@ export default function Navbar() {
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             data-testid="nav-menu-toggle"
-            className="lg:hidden w-9 h-9 flex items-center justify-center text-foreground/50 hover:text-foreground transition-colors"
+            className="lg:hidden w-9 h-9 flex items-center justify-center text-white/75 hover:text-foreground transition-colors"
             aria-label="Abrir menú"
           >
             {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
@@ -115,7 +115,7 @@ export default function Navbar() {
                   key={link.path}
                   href={link.path}
                   className={`font-sans text-sm tracking-[0.18em] uppercase py-4 border-b border-primary/8 transition-colors duration-200 ${
-                    location === link.path ? "text-primary" : "text-foreground/50 hover:text-foreground/90"
+                    location === link.path ? "text-primary" : "text-white/75 hover:text-white/90"
                   }`}
                 >
                   {link.label}
