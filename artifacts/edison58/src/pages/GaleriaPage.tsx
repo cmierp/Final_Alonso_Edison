@@ -47,22 +47,26 @@ export default function GaleriaPage() {
         subtitle="Una selección curada de imágenes y renders del proyecto Edison 58, desde la fachada histórica hasta los interiores intervenidos."
       />
 
-      <section className="py-20 md:py-28 px-6 md:px-12 max-w-6xl mx-auto">
-        {/* Category filter */}
-        <div className="flex items-center gap-px mb-12 overflow-x-auto">
+      <section className="py-14 md:py-28 px-4 md:px-12 max-w-6xl mx-auto">
+        {/* Category filter — scrollable, botones más compactos en mobile */}
+        <div className="flex items-center gap-px mb-6 md:mb-12 overflow-x-auto pb-px scrollbar-none">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               data-testid={`filter-${cat}`}
-              className={`px-6 py-3 font-sans text-xs tracking-[0.2em] uppercase whitespace-nowrap transition-all duration-300 ${activeCategory === cat ? "bg-primary text-primary-foreground" : "bg-card text-white/65 hover:text-white/85"}`}
+              className={`px-4 md:px-6 py-2.5 md:py-3 font-sans text-[10px] md:text-xs tracking-[0.18em] md:tracking-[0.2em] uppercase whitespace-nowrap transition-all duration-300 ${
+                activeCategory === cat
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-card text-white/65 hover:text-white/85"
+              }`}
             >
               {cat}
             </button>
           ))}
         </div>
 
-        {/* Grid */}
+        {/* Grid — 2 col mobile, 3 col md, 4 col lg */}
         <motion.div
           layout
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px bg-primary/10"
@@ -78,23 +82,26 @@ export default function GaleriaPage() {
               data-testid={`gallery-item-${item.id}`}
               className="bg-background aspect-square relative group cursor-pointer overflow-hidden"
             >
+              {/* Fondo */}
               <div
                 className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
                 style={{ background: `linear-gradient(${120 + i * 18}deg, hsl(30 15% ${5 + (i % 5) * 2}%), hsl(39 20% ${7 + (i % 4)}%))` }}
               />
-              <div className="absolute inset-0 bg-background/0 group-hover:bg-background/30 transition-all duration-500" />
-              <div className="absolute inset-0 flex flex-col justify-end p-5 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                <p className="font-sans text-xs text-primary uppercase tracking-[0.15em] mb-1">{item.category}</p>
+              {/* Hover overlay — solo desktop */}
+              <div className="absolute inset-0 bg-background/0 group-hover:bg-background/30 transition-all duration-500 hidden md:block" />
+              <div className="absolute inset-0 flex flex-col justify-end p-4 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 hidden md:flex">
+                <p className="font-sans text-[10px] text-primary uppercase tracking-[0.15em] mb-1">{item.category}</p>
                 <p className="font-serif text-sm text-foreground">{item.label}</p>
               </div>
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background/70 to-transparent opacity-60 group-hover:opacity-0 transition-opacity duration-300">
-                <p className="font-sans text-xs text-white/65 tracking-widest uppercase truncate">{item.label}</p>
+              {/* Etiqueta siempre visible (mobile y desktop sin hover) */}
+              <div className="absolute bottom-0 left-0 right-0 p-2.5 md:p-4 bg-gradient-to-t from-background/80 to-transparent md:group-hover:opacity-0 transition-opacity duration-300">
+                <p className="font-sans text-[8px] md:text-xs text-white/70 tracking-[0.12em] uppercase leading-tight line-clamp-1">{item.label}</p>
               </div>
             </motion.div>
           ))}
         </motion.div>
 
-        <p className="font-sans text-xs text-white/45 text-center mt-6">
+        <p className="font-sans text-xs text-white/45 text-center mt-5 md:mt-6">
           Imágenes y renders de carácter ilustrativo. Sujetos a actualización.
         </p>
       </section>
@@ -105,58 +112,71 @@ export default function GaleriaPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-background/96 flex items-center justify-center p-6"
+          className="fixed inset-0 z-50 bg-background/97 flex flex-col items-center justify-center p-4 md:p-6"
           onClick={() => setLightbox(null)}
         >
+          {/* Close */}
           <button
             data-testid="button-lightbox-close"
-            className="absolute top-6 right-6 text-white/65 hover:text-foreground transition-colors p-2"
+            className="absolute top-4 right-4 md:top-6 md:right-6 text-white/60 hover:text-white transition-colors p-2"
             onClick={() => setLightbox(null)}
           >
-            <X size={24} />
+            <X size={20} />
           </button>
 
+          {/* Counter */}
+          <p className="absolute top-4 left-4 md:top-6 md:left-6 font-sans text-xs text-white/35">
+            {currentIndex + 1} / {filtered.length}
+          </p>
+
+          {/* Prev / Next — pegados a los bordes, área táctil grande */}
           {currentIndex > 0 && (
             <button
               data-testid="button-lightbox-prev"
-              className="absolute left-4 md:left-8 text-white/65 hover:text-primary transition-colors p-2"
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-20 w-12 md:w-16 flex items-center justify-center text-white/50 hover:text-primary transition-colors"
               onClick={(e) => { e.stopPropagation(); prev(); }}
             >
-              <ChevronLeft size={32} />
+              <ChevronLeft size={28} />
             </button>
           )}
-
           {currentIndex < filtered.length - 1 && (
             <button
               data-testid="button-lightbox-next"
-              className="absolute right-4 md:right-8 text-white/65 hover:text-primary transition-colors p-2"
+              className="absolute right-0 top-1/2 -translate-y-1/2 h-20 w-12 md:w-16 flex items-center justify-center text-white/50 hover:text-primary transition-colors"
               onClick={(e) => { e.stopPropagation(); next(); }}
             >
-              <ChevronRight size={32} />
+              <ChevronRight size={28} />
             </button>
           )}
 
+          {/* Contenido */}
           <div
-            className="max-w-3xl w-full"
+            className="w-full max-w-3xl mx-auto px-10 md:px-16"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Imagen placeholder */}
             <div
-              className="w-full aspect-video border border-primary/20 flex items-center justify-center mb-4"
+              className="w-full aspect-video border border-primary/20 flex items-center justify-center mb-3 md:mb-4"
               style={{ background: "linear-gradient(135deg, hsl(30 15% 8%), hsl(39 20% 12%))" }}
             >
-              <div className="text-center p-8">
-                <p className="font-serif text-2xl text-white/40 mb-2">
+              <p className="font-serif text-lg md:text-2xl text-white/30 text-center px-4">
+                {filtered[currentIndex]?.label}
+              </p>
+            </div>
+
+            {/* Meta */}
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="font-sans text-[10px] text-primary uppercase tracking-[0.2em] mb-1">
+                  {filtered[currentIndex]?.category}
+                </p>
+                <p className="font-serif text-sm md:text-base text-white/85">
                   {filtered[currentIndex]?.label}
                 </p>
+                <p className="font-sans text-xs text-white/50 mt-0.5">
+                  {filtered[currentIndex]?.desc}
+                </p>
               </div>
-            </div>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-sans text-xs text-primary uppercase tracking-[0.2em] mb-1">{filtered[currentIndex]?.category}</p>
-                <p className="font-serif text-base text-white/85">{filtered[currentIndex]?.label}</p>
-                <p className="font-sans text-xs text-white/60 mt-1">{filtered[currentIndex]?.desc}</p>
-              </div>
-              <p className="font-sans text-xs text-white/50">{currentIndex + 1} / {filtered.length}</p>
             </div>
           </div>
         </motion.div>
