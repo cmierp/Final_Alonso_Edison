@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 
-const WHATSAPP_NUMBER = "5215512345678";
+const WHATSAPP_NUMBER = "+5214421128407";
 
 export default function WhatsAppButton() {
   return (

@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { MessageCircle, Mail } from "lucide-react";
 
-const WHATSAPP_NUMBER = "5215512345678";
+const WHATSAPP_NUMBER = "+5214421128407";
 const EMAIL = "contacto@edison58.mx";
 
 const navLinks = [
@@ -63,7 +63,7 @@ export default function Footer() {
                 className="flex items-center gap-3 group"
               >
                 <MessageCircle size={14} className="text-primary/45 group-hover:text-primary transition-colors duration-200" strokeWidth={1.5} />
-                <span className="font-sans text-sm text-white/60 group-hover:text-white/82 transition-colors duration-200">+52 55 1234 5678</span>
+                <span className="font-sans text-sm text-white/60 group-hover:text-white/82 transition-colors duration-200">+52 1 442 112 8407</span>
               </a>
               <a
                 href={`mailto:${EMAIL}`}

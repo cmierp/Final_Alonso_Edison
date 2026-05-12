@@ -184,10 +184,10 @@ export default function Home() {
       </section>
 
       {/* ── POR QUÉ EDISON 58 ── */}
-      <section id="home-valor" className="py-24 md:py-32 px-6 md:px-12 max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">Por qué Edison 58</p>
-          <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-6">
+      <section id="home-valor" className="py-16 md:py-32 px-5 md:px-12 max-w-6xl mx-auto">
+        <div className="text-center mb-10 md:mb-16">
+          <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4 md:mb-5">Por qué Edison 58</p>
+          <h2 className="font-serif text-3xl md:text-5xl text-foreground mb-5 md:mb-6 leading-tight">
             Historia, diseño<br />
             <span className="text-primary">e inversión en un solo lugar.</span>
           </h2>
@@ -196,21 +196,23 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-px bg-primary/10 mb-16">
+        {/* Razones — apiladas en mobile, 3 col en desktop */}
+        <div className="grid md:grid-cols-3 gap-px bg-primary/10 mb-10 md:mb-16">
           {razonesEdison.map((card, i) => (
             <motion.div key={card.title} {...fade(i)}>
               <Link
                 href={card.path}
-                className="bg-background p-10 md:p-12 group hover:bg-card transition-colors duration-500 block h-full cursor-pointer"
+                className="bg-background p-7 md:p-12 group hover:bg-card transition-colors duration-500 block h-full cursor-pointer"
               >
-                <div className="mb-8">
-                  <div className="w-12 h-12 border border-primary/30 flex items-center justify-center mb-6 group-hover:border-primary transition-colors duration-300">
-                    <card.icon size={20} className="text-primary" strokeWidth={1} />
+                <div className="flex md:block items-center gap-5 mb-5 md:mb-8">
+                  <div className="w-10 h-10 md:w-12 md:h-12 border border-primary/30 flex items-center justify-center flex-shrink-0 md:mb-6 group-hover:border-primary transition-colors duration-300">
+                    <card.icon size={18} className="text-primary" strokeWidth={1} />
                   </div>
-                  <div className="h-px w-8 bg-primary/40 mb-6" />
+                  <h3 className="font-serif text-lg md:text-2xl text-foreground md:hidden">{card.title}</h3>
+                  <div className="hidden md:block h-px w-8 bg-primary/40" />
                 </div>
-                <h3 className="font-serif text-xl md:text-2xl text-foreground mb-4">{card.title}</h3>
-                <p className="font-sans text-sm text-white/75 leading-relaxed mb-6">{card.desc}</p>
+                <h3 className="hidden md:block font-serif text-2xl text-foreground mb-4">{card.title}</h3>
+                <p className="font-sans text-sm text-white/75 leading-relaxed mb-4 md:mb-6">{card.desc}</p>
                 <span className="font-sans text-xs text-primary tracking-[0.2em] uppercase group-hover:tracking-[0.3em] transition-all duration-300">
                   Conocer más →
                 </span>
@@ -222,45 +224,25 @@ export default function Home() {
         {/* Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-primary/10">
           {[
-            {
-              value: "11",
-              label: "Unidades disponibles",
-              detail: "3 tipologías · 44 – 58 m²",
-              path: "/proyecto",
-            },
-            {
-              value: "590 m²",
-              label: "Superficie vendible",
-              detail: "Lobby + roof garden común",
-              path: "/proyecto",
-            },
-            {
-              value: "30+",
-              label: "Años de experiencia",
-              detail: "BFC Arquitectos · Grupo Inmobiliario",
-              path: "/desarrollador",
-            },
-            {
-              value: "INBA/INAH",
-              label: "Patrimonio certificado",
-              detail: "Catalogado como patrimonio histórico",
-              path: "/historia",
-            },
+            { value: "11", label: "Unidades disponibles", detail: "3 tipologías · 44 – 58 m²", path: "/proyecto" },
+            { value: "590 m²", label: "Superficie vendible", detail: "Lobby + roof garden común", path: "/proyecto" },
+            { value: "30+", label: "Años de experiencia", detail: "BFC Arquitectos · Grupo Inmobiliario", path: "/desarrollador" },
+            { value: "INBA/INAH", label: "Patrimonio certificado", detail: "Catalogado como patrimonio histórico", path: "/historia" },
           ].map((m, i) => (
             <motion.div key={m.label} {...fade(i)}>
               <Link
                 href={m.path}
-                className="bg-background p-8 md:p-10 text-center flex flex-col items-center group hover:bg-card transition-colors duration-400 h-full cursor-pointer block"
+                className="bg-background p-6 md:p-10 text-center flex flex-col items-center group hover:bg-card transition-colors duration-400 h-full cursor-pointer block"
               >
                 <p
-                  className="font-serif text-4xl md:text-5xl text-primary mb-3 group-hover:text-primary transition-colors"
+                  className="font-serif text-3xl md:text-5xl text-primary mb-2 md:mb-3 group-hover:text-primary transition-colors"
                   style={{ textShadow: "0 0 40px hsl(39 46% 61% / 0.15)" }}
                 >
                   {m.value}
                 </p>
-                <div className="w-5 h-px bg-primary/30 mx-auto mb-3 group-hover:w-8 transition-all duration-300" />
-                <p className="font-sans text-xs text-white/78 uppercase tracking-[0.18em] leading-snug mb-2">{m.label}</p>
-                <p className="font-sans text-[10px] text-white/50 leading-snug">{m.detail}</p>
+                <div className="w-5 h-px bg-primary/30 mx-auto mb-2 md:mb-3 group-hover:w-8 transition-all duration-300" />
+                <p className="font-sans text-[10px] md:text-xs text-white/78 uppercase tracking-[0.15em] md:tracking-[0.18em] leading-snug mb-1 md:mb-2">{m.label}</p>
+                <p className="font-sans text-[9px] md:text-[10px] text-white/50 leading-snug hidden sm:block">{m.detail}</p>
               </Link>
             </motion.div>
           ))}
@@ -268,16 +250,17 @@ export default function Home() {
       </section>
 
       {/* ── PROYECTOS ENTREGADOS ── */}
-      <section className="py-20 md:py-28 px-6 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
+      <section className="py-16 md:py-28 px-5 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center mb-12">
-            <motion.div {...fade()}>
-              <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">Trayectoria</p>
-              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-5 leading-tight">
+          {/* Header: texto izquierda, CTA abajo en mobile */}
+          <motion.div {...fade()} className="mb-8 md:mb-0 md:grid md:grid-cols-2 md:gap-20 md:items-center">
+            <div className="mb-8 md:mb-0">
+              <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4 md:mb-5">Trayectoria</p>
+              <h2 className="font-serif text-2xl md:text-4xl text-foreground mb-4 md:mb-5 leading-tight">
                 Proyectos entregados<br />
                 <span className="text-primary">en zonas céntricas de CDMX</span>
               </h2>
-              <p className="font-sans text-sm text-white/70 leading-relaxed mb-8">
+              <p className="font-sans text-sm text-white/70 leading-relaxed mb-6 md:mb-8">
                 El equipo detrás de Edison 58 tiene más de 30 años desarrollando proyectos en colonias estratégicas de la Ciudad de México, con resultados probados de comercialización y absorción de mercado.
               </p>
               <Link
@@ -286,42 +269,40 @@ export default function Home() {
               >
                 Ver experiencia completa
               </Link>
-            </motion.div>
+            </div>
 
-            <div className="grid grid-cols-2 gap-px bg-primary/10">
+            {/* Proyecto cards: 2 col en mobile y desktop */}
+            <div className="grid grid-cols-2 gap-px bg-primary/10 mt-8 md:mt-0">
               {[
                 { nombre: "Georgia", colonia: "Nápoles", deps: "12 dep.", tiempo: "4 meses" },
                 { nombre: "Gabriel Mancera", colonia: "Del Valle", deps: "8 dep.", tiempo: "3 meses" },
                 { nombre: "Orozco y Berra", colonia: "Buenavista", deps: "15 dep.", tiempo: "5 meses" },
                 { nombre: "Mitla", colonia: "Narvarte", deps: "10 dep.", tiempo: "4 meses" },
               ].map((p, i) => (
-                <motion.div
-                  key={p.nombre}
-                  {...fade(i * 0.1)}
-                >
+                <motion.div key={p.nombre} {...fade(i * 0.1)}>
                   <Link
                     href="/desarrollador"
-                    className="bg-background p-6 md:p-7 flex flex-col gap-4 group hover:bg-card transition-colors duration-300 h-full cursor-pointer block"
+                    className="bg-background p-5 md:p-7 flex flex-col gap-3 group hover:bg-card transition-colors duration-300 h-full cursor-pointer block"
                   >
                     <div>
-                      <p className="font-serif text-base text-foreground group-hover:text-primary transition-colors duration-300 leading-snug">{p.nombre}</p>
-                      <p className="font-sans text-[10px] text-primary/50 tracking-[0.2em] uppercase mt-0.5">{p.colonia}</p>
+                      <p className="font-serif text-sm md:text-base text-foreground group-hover:text-primary transition-colors duration-300 leading-snug">{p.nombre}</p>
+                      <p className="font-sans text-[9px] md:text-[10px] text-primary/50 tracking-[0.18em] uppercase mt-0.5">{p.colonia}</p>
                     </div>
                     <div className="flex items-end justify-between mt-auto pt-3 border-t border-primary/10">
                       <div>
-                        <p className="font-sans text-[9px] text-white/50 tracking-[0.2em] uppercase mb-0.5">Unidades</p>
-                        <p className="font-sans text-sm text-white/82">{p.deps}</p>
+                        <p className="font-sans text-[8px] md:text-[9px] text-white/50 tracking-[0.18em] uppercase mb-0.5">Unidades</p>
+                        <p className="font-sans text-xs md:text-sm text-white/82">{p.deps}</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-sans text-[9px] text-white/50 tracking-[0.2em] uppercase mb-0.5">Comercialización</p>
-                        <p className="font-sans text-sm text-white/82">{p.tiempo}</p>
+                        <p className="font-sans text-[8px] md:text-[9px] text-white/50 tracking-[0.18em] uppercase mb-0.5">Comerc.</p>
+                        <p className="font-sans text-xs md:text-sm text-white/82">{p.tiempo}</p>
                       </div>
                     </div>
                   </Link>
                 </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
