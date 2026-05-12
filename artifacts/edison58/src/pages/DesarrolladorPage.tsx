@@ -30,42 +30,10 @@ const metrics = [
 ];
 
 const proyectos = [
-  {
-    nombre: "Georgia",
-    colonia: "Nápoles, CDMX",
-    departamentos: 12,
-    comercializacion: "4 meses",
-    absorcion: "3 dep / mes",
-    antes: antesGeorgia,
-    despues: despuesGeorgia,
-  },
-  {
-    nombre: "Gabriel Mancera",
-    colonia: "Del Valle, CDMX",
-    departamentos: 8,
-    comercializacion: "3 meses",
-    absorcion: "2.6 dep / mes",
-    antes: antesMancera,
-    despues: despuesMancera,
-  },
-  {
-    nombre: "Orozco y Berra",
-    colonia: "Buenavista, CDMX",
-    departamentos: 15,
-    comercializacion: "5 meses",
-    absorcion: "3 dep / mes",
-    antes: antesBuenavista,
-    despues: despuesBuenavista,
-  },
-  {
-    nombre: "Mitla",
-    colonia: "Narvarte, CDMX",
-    departamentos: 10,
-    comercializacion: "4 meses",
-    absorcion: "2.5 dep / mes",
-    antes: antesMitla,
-    despues: despuesMitla,
-  },
+  { nombre: "Georgia", colonia: "Nápoles, CDMX", departamentos: 12, comercializacion: "4 meses", absorcion: "3 dep / mes", antes: antesGeorgia, despues: despuesGeorgia },
+  { nombre: "Gabriel Mancera", colonia: "Del Valle, CDMX", departamentos: 8, comercializacion: "3 meses", absorcion: "2.6 dep / mes", antes: antesMancera, despues: despuesMancera },
+  { nombre: "Orozco y Berra", colonia: "Buenavista, CDMX", departamentos: 15, comercializacion: "5 meses", absorcion: "3 dep / mes", antes: antesBuenavista, despues: despuesBuenavista },
+  { nombre: "Mitla", colonia: "Narvarte, CDMX", departamentos: 10, comercializacion: "4 meses", absorcion: "2.5 dep / mes", antes: antesMitla, despues: despuesMitla },
 ];
 
 const fade = (i = 0) => ({
@@ -85,45 +53,46 @@ export default function DesarrolladorPage() {
         subtitle="Un grupo inmobiliario con más de 30 años transformando edificios en zonas céntricas de la Ciudad de México."
       />
 
-      {/* Grupo + BFC */}
-      <section className="py-20 md:py-28 px-6 md:px-12 max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-px bg-primary/10 mb-24">
-          <motion.div {...fade()} className="bg-background p-10 md:p-14">
-            <div className="flex items-center gap-4 mb-8">
+      {/* ── GRUPO + BFC ── */}
+      <section className="py-14 md:py-28 px-5 md:px-12 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-px bg-primary/10 mb-10 md:mb-24">
+
+          <motion.div {...fade()} className="bg-background p-7 md:p-14">
+            <div className="flex items-center gap-4 mb-5 md:mb-8">
               <div className="w-8 h-px bg-primary" />
               <span className="text-primary text-xs tracking-[0.3em] uppercase font-sans">Grupo Inmobiliario</span>
             </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-foreground mb-6 leading-snug">
+            <h2 className="font-serif text-xl md:text-3xl text-foreground mb-4 md:mb-6 leading-snug">
               Tres décadas transformando la ciudad
             </h2>
-            <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-4">
               Somos un grupo inmobiliario especializado en identificar y transformar edificios en las zonas más céntricas y singulares de la Ciudad de México. Cada proyecto que emprendemos genera valor real para habitantes e inversionistas.
             </p>
-            <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
+            <p className="font-sans text-sm text-white/78 leading-relaxed hidden md:block mb-4">
               Somos conscientes de la urgente necesidad de vivienda en el país. Por eso cada intervención está orientada a transformar espacios existentes, mejorar el entorno y crear patrimonio duradero.
             </p>
-            <p className="font-sans text-sm text-white/78 leading-relaxed">
+            <p className="font-sans text-sm text-white/78 leading-relaxed hidden md:block">
               No construimos solo metros cuadrados. Construimos identidad urbana, valor patrimonial y oportunidades de vida.
             </p>
           </motion.div>
 
-          <motion.div {...fade(0.1)} className="bg-card p-10 md:p-14">
-            <div className="flex items-center gap-4 mb-8">
+          <motion.div {...fade(0.1)} className="bg-card p-7 md:p-14">
+            <div className="flex items-center gap-4 mb-5 md:mb-8">
               <div className="w-8 h-px bg-primary" />
               <span className="text-primary text-xs tracking-[0.3em] uppercase font-sans">BFC Arquitectos</span>
             </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-foreground mb-6 leading-snug">
+            <h2 className="font-serif text-xl md:text-3xl text-foreground mb-4 md:mb-6 leading-snug">
               Ingeniería de obra con visión estratégica
             </h2>
-            <p className="font-sans text-sm text-white/78 leading-relaxed mb-5">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-4">
               BFC Arquitectos es un equipo de profesionales con experiencia nacional e internacional en coordinación, supervisión y administración de obras medianas y grandes.
             </p>
-            <p className="font-sans text-sm text-white/78 leading-relaxed mb-6">
+            <p className="font-sans text-sm text-white/78 leading-relaxed mb-4 md:mb-6 hidden md:block">
               Aplicamos herramientas y metodologías propias para ejecutar proyectos con objetivos claros de tiempo, costo y calidad.
             </p>
-            <div className="border border-primary/20 p-6">
-              <p className="font-sans text-xs text-white/60 tracking-[0.2em] uppercase mb-4">Sistema de Control</p>
-              <div className="space-y-2.5">
+            <div className="border border-primary/20 p-4 md:p-6">
+              <p className="font-sans text-xs text-white/60 tracking-[0.2em] uppercase mb-3 md:mb-4">Sistema de Control</p>
+              <div className="space-y-2">
                 {[
                   "Coordinación y supervisión de obra",
                   "Gerencia de proyectos de edificación",
@@ -140,11 +109,11 @@ export default function DesarrolladorPage() {
           </motion.div>
         </div>
 
-        {/* Objectives */}
-        <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
+        {/* ── MISIÓN + OBJETIVOS ── */}
+        <div className="grid md:grid-cols-2 gap-8 md:gap-20 items-start">
           <motion.div {...fade()}>
-            <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-6">Nuestra Misión</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6 leading-tight">
+            <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4 md:mb-6">Nuestra Misión</p>
+            <h2 className="font-serif text-2xl md:text-4xl text-foreground mb-4 md:mb-6 leading-tight">
               Transformar edificios.<br />
               <span className="text-primary">Mejorar ciudades.</span><br />
               Crear valor.
@@ -153,65 +122,67 @@ export default function DesarrolladorPage() {
               Cada proyecto es una oportunidad de devolver a la ciudad un espacio con dignidad, función y belleza. Nuestros objetivos no son solo empresariales — son urbanos y sociales.
             </p>
           </motion.div>
+
           <div className="space-y-px">
             {objetivos.map((obj, i) => (
               <motion.div
                 key={obj}
                 {...fade(i * 0.07)}
-                className="flex items-center gap-6 p-5 bg-card border-b border-primary/10 group hover:bg-background transition-colors duration-300"
+                className="flex items-center gap-4 md:gap-6 p-4 md:p-5 bg-card border-b border-primary/10 group hover:bg-background transition-colors duration-300"
               >
-                <span className="font-serif text-xl text-primary/20 group-hover:text-primary/50 transition-colors w-7 text-right flex-shrink-0">
+                <span className="font-serif text-lg md:text-xl text-primary/20 group-hover:text-primary/50 transition-colors w-6 md:w-7 text-right flex-shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div className="w-px h-4 bg-primary/15 flex-shrink-0" />
-                <p className="font-sans text-sm text-white/80 group-hover:text-white/85 transition-colors">{obj}</p>
+                <div className="w-px h-3 md:h-4 bg-primary/15 flex-shrink-0" />
+                <p className="font-sans text-sm text-white/80 group-hover:text-white/90 transition-colors leading-snug">{obj}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Metrics */}
-      <section className="py-20 md:py-24 px-6 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
+      {/* ── MÉTRICAS ── */}
+      <section className="py-14 md:py-24 px-5 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">Trayectoria</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
+          <div className="text-center mb-8 md:mb-14">
+            <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4 md:mb-5">Trayectoria</p>
+            <h2 className="font-serif text-2xl md:text-4xl text-foreground mb-3 md:mb-4 leading-tight">
               Experiencia que se mide<br />
               <span className="text-primary">en resultados</span>
             </h2>
           </div>
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-primary/10">
             {metrics.map((m, i) => (
               <motion.div
                 key={m.label}
                 {...fade(i * 0.12)}
-                className="bg-background p-8 md:p-12 text-center"
+                className="bg-background p-6 md:p-12 text-center"
               >
                 <p
-                  className="font-serif text-5xl md:text-6xl text-primary mb-4"
+                  className="font-serif text-4xl md:text-6xl text-primary mb-3 md:mb-4"
                   style={{ textShadow: "0 0 40px hsl(39 46% 61% / 0.2)" }}
                 >
                   {m.value}
                 </p>
-                <div className="w-6 h-px bg-primary/40 mx-auto mb-4" />
-                <p className="font-sans text-xs text-white/85 font-medium tracking-wide mb-2 leading-snug">{m.label}</p>
-                <p className="font-sans text-xs text-white/55 leading-relaxed">{m.detail}</p>
+                <div className="w-5 h-px bg-primary/40 mx-auto mb-3 md:mb-4" />
+                <p className="font-sans text-[10px] md:text-xs text-white/85 font-medium tracking-wide mb-1 md:mb-2 leading-snug">{m.label}</p>
+                <p className="font-sans text-[9px] md:text-xs text-white/55 leading-relaxed hidden sm:block">{m.detail}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Experiencia previa */}
-      <section className="py-20 md:py-28 px-6 md:px-12 max-w-6xl mx-auto">
-        <div className="mb-14">
-          <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">Experiencia Previa</p>
-          <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
+      {/* ── PROYECTOS ANTES/DESPUÉS ── */}
+      <section className="py-14 md:py-28 px-5 md:px-12 max-w-6xl mx-auto">
+        <div className="mb-8 md:mb-14">
+          <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4 md:mb-5">Experiencia Previa</p>
+          <h2 className="font-serif text-2xl md:text-4xl text-foreground mb-3 md:mb-4">
             Proyectos entregados
           </h2>
           <p className="font-sans text-sm text-white/65 max-w-lg leading-relaxed">
-            Una muestra de los desarrollos inmobiliarios completados. Arrastra la barra para comparar el estado original y el resultado final.
+            Arrastra la barra para comparar el estado original y el resultado final.
           </p>
         </div>
 
@@ -229,23 +200,26 @@ export default function DesarrolladorPage() {
                 maxHeight="240px"
               />
 
-              {/* Info */}
-              <div className="p-8">
-                <div className="mb-5">
-                  <h3 className="font-serif text-xl text-foreground">{p.nombre}</h3>
+              <div className="p-5 md:p-8">
+                <div className="mb-4 md:mb-5">
+                  <h3 className="font-serif text-lg md:text-xl text-foreground">{p.nombre}</h3>
                   <p className="font-sans text-xs text-primary tracking-[0.18em] uppercase mt-0.5">{p.colonia}</p>
                 </div>
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    { k: "Departamentos", v: String(p.departamentos) },
-                    { k: "Comercialización", v: p.comercializacion },
-                    { k: "Absorción mensual", v: p.absorcion },
-                  ].map(({ k, v }) => (
-                    <div key={k}>
-                      <p className="font-sans text-[10px] text-primary/40 tracking-[0.18em] uppercase mb-1">{k}</p>
-                      <p className="font-sans text-sm text-white/85">{v}</p>
-                    </div>
-                  ))}
+
+                {/* 3 datos: en mobile 2 col, en desktop 3 col */}
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+                  <div>
+                    <p className="font-sans text-[9px] md:text-[10px] text-primary/40 tracking-[0.16em] uppercase mb-1">Deptos.</p>
+                    <p className="font-sans text-sm text-white/85">{p.departamentos}</p>
+                  </div>
+                  <div>
+                    <p className="font-sans text-[9px] md:text-[10px] text-primary/40 tracking-[0.16em] uppercase mb-1">Comerc.</p>
+                    <p className="font-sans text-sm text-white/85">{p.comercializacion}</p>
+                  </div>
+                  <div className="col-span-2 md:col-span-1 border-t border-primary/10 pt-3 md:border-0 md:pt-0">
+                    <p className="font-sans text-[9px] md:text-[10px] text-primary/40 tracking-[0.16em] uppercase mb-1">Absorción</p>
+                    <p className="font-sans text-sm text-white/85">{p.absorcion}</p>
+                  </div>
                 </div>
               </div>
             </motion.div>
