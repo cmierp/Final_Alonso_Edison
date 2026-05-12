@@ -48,22 +48,33 @@ export default function GaleriaPage() {
       />
 
       <section className="py-14 md:py-28 px-4 md:px-12 max-w-6xl mx-auto">
-        {/* Category filter — scrollable, botones más compactos en mobile */}
-        <div className="flex items-center gap-px mb-6 md:mb-12 overflow-x-auto pb-px scrollbar-none">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              data-testid={`filter-${cat}`}
-              className={`px-4 md:px-6 py-2.5 md:py-3 font-sans text-[10px] md:text-xs tracking-[0.18em] md:tracking-[0.2em] uppercase whitespace-nowrap transition-all duration-300 ${
-                activeCategory === cat
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-card text-white/65 hover:text-white/85"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Category filter — tabs editoriales con subrayado dorado */}
+        <div className="border-b border-primary/15 mb-6 md:mb-12">
+          <div className="flex overflow-x-auto scrollbar-none">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                data-testid={`filter-${cat}`}
+                className={`relative flex-shrink-0 px-4 md:px-7 pb-3 pt-0.5 font-sans text-[10px] md:text-xs tracking-[0.22em] uppercase whitespace-nowrap transition-colors duration-300 
+                  ${activeCategory === cat
+                    ? "text-primary"
+                    : "text-white/40 hover:text-white/65"
+                  }`}
+              >
+                {cat}
+                {/* Línea activa — solapada sobre el borde del contenedor */}
+                {activeCategory === cat && (
+                  <motion.span
+                    layoutId="gallery-filter-underline"
+                    className="absolute bottom-0 left-0 right-0 h-px bg-primary"
+                    style={{ marginBottom: "-1px" }}
+                    transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Grid — 2 col mobile, 3 col md, 4 col lg */}
