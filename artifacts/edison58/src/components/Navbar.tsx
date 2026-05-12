@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import logoSrc from "@assets/logoEdison58_(1)_1778621964748.png";
 
 const navLinks = [
   { label: "Proyecto", path: "/proyecto" },
@@ -46,13 +47,14 @@ export default function Navbar() {
         <Link
           href="/"
           data-testid="nav-logo"
-          className="flex items-center gap-2.5 shrink-0 group"
+          className="flex items-center shrink-0"
         >
-          <span className="font-serif tracking-[0.22em] text-[15px] text-white/90 group-hover:text-primary transition-colors duration-300">
-            EDISON
-          </span>
-          <div className="h-[14px] w-px bg-primary/35" />
-          <span className="font-serif tracking-[0.18em] text-[15px] text-primary">58</span>
+          <img
+            src={logoSrc}
+            alt="Edison 58 Tabacalera"
+            className="h-8 md:h-9 w-auto object-contain"
+            style={{ filter: "brightness(1)" }}
+          />
         </Link>
 
         {/* Desktop nav */}
