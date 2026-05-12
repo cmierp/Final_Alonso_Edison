@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { MessageCircle, Mail, MapPin } from "lucide-react";
+import logoSrc from "@assets/logoEdison58_(1)_1778621964748.png";
 
 const WHATSAPP_NUMBER = "+5214421128407";
 const EMAIL = "contacto@edison58.mx";
@@ -25,11 +26,11 @@ export default function Footer() {
           {/* ── Brand ── */}
           <div className="flex flex-col gap-5">
             <Link href="/" className="inline-block cursor-pointer">
-              <div className="flex items-center gap-3">
-                <span className="font-serif text-2xl md:text-3xl tracking-[0.2em] text-foreground">EDISON</span>
-                <div className="h-4 w-px bg-primary/40" />
-                <span className="font-serif text-xl md:text-2xl text-primary tracking-[0.2em]">58</span>
-              </div>
+              <img
+                src={logoSrc}
+                alt="Edison 58 Tabacalera"
+                className="h-10 md:h-12 w-auto object-contain"
+              />
             </Link>
 
             <p className="font-sans text-xs text-white/55 leading-relaxed max-w-[22rem]">
