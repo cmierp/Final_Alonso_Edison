@@ -12,7 +12,7 @@ export default function PageHeader({ label, title, titleAccent, subtitle }: Page
     <section
       className="relative pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-12 overflow-hidden"
       style={{
-        background: "linear-gradient(180deg, hsl(30 20% 7%) 0%, hsl(30 15% 5%) 100%)"
+        background: "linear-gradient(180deg, hsl(30 22% 11%) 0%, hsl(30 20% 8%) 100%)"
       }}
     >
       {/* Decorative side lines */}

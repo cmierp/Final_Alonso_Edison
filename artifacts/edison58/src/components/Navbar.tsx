@@ -36,9 +36,9 @@ export default function Navbar() {
     <header
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={{
-        background: solid ? "hsl(30 15% 5% / 0.96)" : "transparent",
-        backdropFilter: solid ? "blur(16px)" : "none",
-        borderBottom: solid ? "1px solid hsl(39 46% 61% / 0.10)" : "1px solid transparent",
+        background: solid ? "hsl(30 22% 9% / 0.94)" : "transparent",
+        backdropFilter: solid ? "blur(20px)" : "none",
+        borderBottom: solid ? "1px solid hsl(39 42% 58% / 0.12)" : "1px solid transparent",
       }}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[68px] flex items-center justify-between gap-8">

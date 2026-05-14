@@ -53,71 +53,72 @@
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
   --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(255,255,255, .03);
-  --elevate-2: rgba(255,255,255, .08);
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
 
-  /* Deep Charcoal #0F0D0B */
-  --background: 30 15% 5%;
-  /* Ivory #F5F0E8 */
-  --foreground: 37 40% 94%;
-  /* Slightly lighter charcoal for borders */
-  --border: 30 15% 15%;
+  /* Warm Espresso — richer than pure black */
+  --background: 30 22% 9%;
+  /* Ivory */
+  --foreground: 37 38% 93%;
+  /* Warm visible borders */
+  --border: 30 15% 20%;
 
-  --card: 30 15% 7%;
-  --card-foreground: 37 40% 94%;
-  --card-border: 30 15% 15%;
+  /* Warm charcoal — clearly distinct from background */
+  --card: 30 20% 13%;
+  --card-foreground: 37 38% 93%;
+  --card-border: 30 15% 22%;
 
-  --popover: 30 15% 7%;
-  --popover-foreground: 37 40% 94%;
-  --popover-border: 30 15% 15%;
+  --popover: 30 20% 13%;
+  --popover-foreground: 37 38% 93%;
+  --popover-border: 30 15% 22%;
 
-  /* Warm Gold #C9A96E */
-  --primary: 39 46% 61%;
-  /* Charcoal for text on gold */
-  --primary-foreground: 30 15% 5%;
+  /* Warm Gold #C9A96E — refined, not brash */
+  --primary: 39 42% 58%;
+  /* Dark espresso on gold */
+  --primary-foreground: 30 22% 9%;
 
-  /* Subtle gold tint */
-  --secondary: 39 46% 15%;
-  --secondary-foreground: 39 46% 61%;
+  /* Subtle gold tint panels */
+  --secondary: 39 30% 17%;
+  --secondary-foreground: 39 42% 58%;
 
-  --muted: 30 15% 12%;
-  --muted-foreground: 37 40% 70%;
+  --muted: 30 20% 16%;
+  --muted-foreground: 37 30% 65%;
 
-  --accent: 39 46% 15%;
-  --accent-foreground: 39 46% 61%;
+  --accent: 39 30% 17%;
+  --accent-foreground: 39 42% 58%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 30 15% 20%;
-  --ring: 39 46% 61%;
+  --input: 30 20% 23%;
+  --ring: 39 42% 58%;
 
   --radius: 0rem; /* Sharp edges for Art Deco */
 }
 
-/* Force dark mode colors always as requested */
+/* Always dark — consistent with brand */
 .dark {
-  --background: 30 15% 5%;
-  --foreground: 37 40% 94%;
-  --border: 30 15% 15%;
-  --card: 30 15% 7%;
-  --card-foreground: 37 40% 94%;
-  --card-border: 30 15% 15%;
-  --popover: 30 15% 7%;
-  --popover-foreground: 37 40% 94%;
-  --popover-border: 30 15% 15%;
-  --primary: 39 46% 61%;
-  --primary-foreground: 30 15% 5%;
-  --secondary: 39 46% 15%;
-  --secondary-foreground: 39 46% 61%;
-  --muted: 30 15% 12%;
-  --muted-foreground: 37 40% 70%;
-  --accent: 39 46% 15%;
-  --accent-foreground: 39 46% 61%;
+  --background: 30 22% 9%;
+  --foreground: 37 38% 93%;
+  --border: 30 15% 20%;
+  --card: 30 20% 13%;
+  --card-foreground: 37 38% 93%;
+  --card-border: 30 15% 22%;
+  --popover: 30 20% 13%;
+  --popover-foreground: 37 38% 93%;
+  --popover-border: 30 15% 22%;
+  --primary: 39 42% 58%;
+  --primary-foreground: 30 22% 9%;
+  --secondary: 39 30% 17%;
+  --secondary-foreground: 39 42% 58%;
+  --muted: 30 20% 16%;
+  --muted-foreground: 37 30% 65%;
+  --accent: 39 30% 17%;
+  --accent-foreground: 39 42% 58%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --input: 30 15% 20%;
-  --ring: 39 46% 61%;
+  --input: 30 20% 23%;
+  --ring: 39 42% 58%;
 }
 
 @layer base {
@@ -155,4 +156,15 @@ html {
   background-image: linear-gradient(30deg, hsl(var(--background)) 12%, transparent 12.5%, transparent 87%, hsl(var(--background)) 87.5%, hsl(var(--background))), linear-gradient(150deg, hsl(var(--background)) 12%, transparent 12.5%, transparent 87%, hsl(var(--background)) 87.5%, hsl(var(--background))), linear-gradient(30deg, hsl(var(--background)) 12%, transparent 12.5%, transparent 87%, hsl(var(--background)) 87.5%, hsl(var(--background))), linear-gradient(150deg, hsl(var(--background)) 12%, transparent 12.5%, transparent 87%, hsl(var(--background)) 87.5%, hsl(var(--background))), linear-gradient(60deg, hsl(var(--border)) 25%, transparent 25.5%, transparent 75%, hsl(var(--border)) 75%, hsl(var(--border))), linear-gradient(60deg, hsl(var(--border)) 25%, transparent 25.5%, transparent 75%, hsl(var(--border)) 75%, hsl(var(--border)));
   background-size: 80px 140px;
   background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+}
+
+/* Light surface utilities for editorial section contrast */
+.surface-ivory {
+  background: hsl(37 30% 93%);
+}
+.surface-ivory-text {
+  color: hsl(30 22% 16%);
+}
+.surface-ivory-muted {
+  color: hsl(30 15% 34%);
 }
