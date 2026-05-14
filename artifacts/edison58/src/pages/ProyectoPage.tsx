@@ -104,7 +104,7 @@ export default function ProyectoPage() {
               { label: "Tipo", value: "Edificio histórico — uso habitacional" },
               { label: "Clasificación", value: "Patrimonio INBA / INAH" },
               { label: "Arquitectos", value: "Teodoro Kunhardt & Joaquín Capilla" },
-              { label: "Estilo", value: "Art Déco / Neogótico Civil" },
+              { label: "Estilo", value: "Art Déco" },
               { label: "Unidades totales", value: "11 departamentos" },
               { label: "Superficie vendible", value: "590 m² vendibles" },
               { label: "Amenidades", value: "Lobby · Roof garden común" },

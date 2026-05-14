@@ -53,72 +53,72 @@
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
   --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(255,255,255, .04);
+  --elevate-1: rgba(255,255,255, .045);
   --elevate-2: rgba(255,255,255, .09);
 
-  /* Warm Espresso — richer than pure black */
-  --background: 30 22% 9%;
-  /* Ivory */
-  --foreground: 37 38% 93%;
-  /* Warm visible borders */
-  --border: 30 15% 20%;
+  /* Warm Espresso — deep, rich, not black */
+  --background: 30 26% 10%;
+  /* Warm Ivory — cream paper, not white */
+  --foreground: 37 36% 92%;
+  /* Subtle warm border */
+  --border: 30 18% 22%;
 
-  /* Warm charcoal — clearly distinct from background */
-  --card: 30 20% 13%;
-  --card-foreground: 37 38% 93%;
-  --card-border: 30 15% 22%;
+  /* Charcoal card — clearly distinct from background */
+  --card: 30 24% 14%;
+  --card-foreground: 37 36% 92%;
+  --card-border: 30 17% 24%;
 
-  --popover: 30 20% 13%;
-  --popover-foreground: 37 38% 93%;
-  --popover-border: 30 15% 22%;
+  --popover: 30 24% 14%;
+  --popover-foreground: 37 36% 92%;
+  --popover-border: 30 17% 24%;
 
-  /* Warm Gold #C9A96E — refined, not brash */
-  --primary: 39 42% 58%;
+  /* Champagne Gold — matte, latón, not brash */
+  --primary: 39 34% 53%;
   /* Dark espresso on gold */
-  --primary-foreground: 30 22% 9%;
+  --primary-foreground: 30 26% 10%;
 
   /* Subtle gold tint panels */
-  --secondary: 39 30% 17%;
-  --secondary-foreground: 39 42% 58%;
+  --secondary: 39 26% 18%;
+  --secondary-foreground: 39 34% 53%;
 
-  --muted: 30 20% 16%;
-  --muted-foreground: 37 30% 65%;
+  --muted: 30 22% 17%;
+  --muted-foreground: 37 30% 66%;
 
-  --accent: 39 30% 17%;
-  --accent-foreground: 39 42% 58%;
+  --accent: 39 26% 18%;
+  --accent-foreground: 39 34% 53%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 30 20% 23%;
-  --ring: 39 42% 58%;
+  --input: 30 22% 24%;
+  --ring: 39 34% 53%;
 
   --radius: 0rem; /* Sharp edges for Art Deco */
 }
 
 /* Always dark — consistent with brand */
 .dark {
-  --background: 30 22% 9%;
-  --foreground: 37 38% 93%;
-  --border: 30 15% 20%;
-  --card: 30 20% 13%;
-  --card-foreground: 37 38% 93%;
-  --card-border: 30 15% 22%;
-  --popover: 30 20% 13%;
-  --popover-foreground: 37 38% 93%;
-  --popover-border: 30 15% 22%;
-  --primary: 39 42% 58%;
-  --primary-foreground: 30 22% 9%;
-  --secondary: 39 30% 17%;
-  --secondary-foreground: 39 42% 58%;
-  --muted: 30 20% 16%;
-  --muted-foreground: 37 30% 65%;
-  --accent: 39 30% 17%;
-  --accent-foreground: 39 42% 58%;
+  --background: 30 26% 10%;
+  --foreground: 37 36% 92%;
+  --border: 30 18% 22%;
+  --card: 30 24% 14%;
+  --card-foreground: 37 36% 92%;
+  --card-border: 30 17% 24%;
+  --popover: 30 24% 14%;
+  --popover-foreground: 37 36% 92%;
+  --popover-border: 30 17% 24%;
+  --primary: 39 34% 53%;
+  --primary-foreground: 30 26% 10%;
+  --secondary: 39 26% 18%;
+  --secondary-foreground: 39 34% 53%;
+  --muted: 30 22% 17%;
+  --muted-foreground: 37 30% 66%;
+  --accent: 39 26% 18%;
+  --accent-foreground: 39 34% 53%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --input: 30 20% 23%;
-  --ring: 39 42% 58%;
+  --input: 30 22% 24%;
+  --ring: 39 34% 53%;
 }
 
 @layer base {

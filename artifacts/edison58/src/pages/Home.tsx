@@ -58,25 +58,25 @@ export default function Home() {
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
 
-        {/* Lighter, warmer overlay — lets the building breathe */}
+        {/* Luminous, breathing overlay — architecture visible */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background: [
-              "linear-gradient(to bottom, hsl(30 18% 6% / 0.28) 0%, hsl(30 18% 6% / 0.50) 55%, hsl(30 18% 6% / 0.80) 100%)",
-              "linear-gradient(to right, hsl(30 18% 6% / 0.18) 0%, transparent 65%)",
+              "linear-gradient(to bottom, hsl(30 22% 8% / 0.18) 0%, hsl(30 22% 8% / 0.40) 55%, hsl(30 22% 8% / 0.72) 100%)",
+              "linear-gradient(to right, hsl(30 22% 8% / 0.12) 0%, transparent 60%)",
             ].join(", "),
           }}
         />
-        {/* Subtle warm bottom vignette */}
+        {/* Warm bottom anchor */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 110% 80% at 50% 100%, hsl(30 12% 5% / 0.42) 0%, transparent 72%)" }}
+          style={{ background: "radial-gradient(ellipse 110% 80% at 50% 100%, hsl(30 18% 8% / 0.32) 0%, transparent 68%)" }}
         />
-        {/* Very subtle gold warmth at hero center */}
+        {/* Warm gold breath at center — champagne warmth */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 55% 35% at 50% 38%, hsl(39 42% 58% / 0.05) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse 65% 45% at 50% 38%, hsl(39 34% 53% / 0.07) 0%, transparent 70%)" }}
         />
 
         <div className="absolute left-16 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/15 to-transparent hidden xl:block pointer-events-none" />
@@ -281,7 +281,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-px mt-8 md:mt-0" style={{ backgroundColor: "hsl(30 15% 18%)" }}>
+            <div className="grid grid-cols-2 gap-px mt-8 md:mt-0" style={{ backgroundColor: "hsl(30 20% 21%)" }}>
               {[
                 { nombre: "Georgia", colonia: "Nápoles", deps: "12 dep.", tiempo: "4 meses" },
                 { nombre: "Gabriel Mancera", colonia: "Del Valle", deps: "8 dep.", tiempo: "3 meses" },
@@ -322,7 +322,7 @@ export default function Home() {
             <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">Explorar</p>
             <h2 className="font-serif text-3xl md:text-4xl text-foreground">Todo sobre Edison 58</h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-px" style={{ backgroundColor: "hsl(30 15% 20%)" }}>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px" style={{ backgroundColor: "hsl(30 20% 23%)" }}>
             {[
               { label: "El Proyecto", sub: "11 unidades · Tipologías · Ubicación", path: "/proyecto" },
               { label: "Historia", sub: "Kunhardt & Capilla · Art Déco", path: "/historia" },

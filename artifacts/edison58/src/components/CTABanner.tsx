@@ -22,7 +22,7 @@ export default function CTABanner({
     <section
       ref={ref}
       className="py-20 md:py-28 relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, hsl(30 22% 11%) 0%, hsl(39 28% 13%) 50%, hsl(30 20% 10%) 100%)" }}
+      style={{ background: "linear-gradient(135deg, hsl(30 28% 14%) 0%, hsl(39 32% 17%) 50%, hsl(30 26% 12%) 100%)" }}
     >
       {/* Warm gold top/bottom hairlines */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />

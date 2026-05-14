@@ -36,9 +36,9 @@ export default function Navbar() {
     <header
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={{
-        background: solid ? "hsl(30 22% 9% / 0.94)" : "transparent",
-        backdropFilter: solid ? "blur(20px)" : "none",
-        borderBottom: solid ? "1px solid hsl(39 42% 58% / 0.12)" : "1px solid transparent",
+        background: solid ? "hsl(30 26% 10% / 0.90)" : "transparent",
+        backdropFilter: solid ? "blur(24px) saturate(1.2)" : "none",
+        borderBottom: solid ? "1px solid hsl(39 34% 53% / 0.10)" : "1px solid transparent",
       }}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[68px] flex items-center justify-between gap-8">
@@ -64,10 +64,10 @@ export default function Navbar() {
               key={link.path}
               href={link.path}
               data-testid={`nav-link-${link.path.replace("/", "")}`}
-              className={`font-sans text-[10px] tracking-[0.22em] uppercase transition-all duration-200 whitespace-nowrap ${
+              className={`font-sans text-[10px] tracking-[0.22em] uppercase transition-all duration-250 whitespace-nowrap ${
                 location === link.path
                   ? "text-primary"
-                  : "text-foreground/38 hover:text-white/80"
+                  : "text-foreground/42 hover:text-primary/75"
               }`}
             >
               {link.label}
@@ -80,14 +80,14 @@ export default function Navbar() {
           <Link
             href="/contacto"
             data-testid="nav-cta"
-            className="hidden md:inline-flex items-center px-5 py-2 border border-primary/50 text-primary font-sans text-[10px] tracking-[0.22em] uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-250"
+            className="hidden md:inline-flex items-center px-5 py-2 border border-primary/40 text-primary font-sans text-[10px] tracking-[0.22em] uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-250"
           >
             Agendar Cita
           </Link>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             data-testid="nav-menu-toggle"
-            className="lg:hidden w-9 h-9 flex items-center justify-center text-white/75 hover:text-foreground transition-colors"
+            className="lg:hidden w-9 h-9 flex items-center justify-center text-white/65 hover:text-primary transition-colors duration-200"
             aria-label="Abrir menú"
           >
             {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
@@ -106,9 +106,9 @@ export default function Navbar() {
             transition={{ duration: 0.22 }}
             className="lg:hidden overflow-hidden"
             style={{
-              background: "hsl(30 15% 5% / 0.98)",
-              backdropFilter: "blur(16px)",
-              borderTop: "1px solid hsl(39 46% 61% / 0.10)",
+              background: "hsl(30 26% 9% / 0.97)",
+              backdropFilter: "blur(20px) saturate(1.2)",
+              borderTop: "1px solid hsl(39 34% 53% / 0.10)",
             }}
           >
             <div className="px-6 pt-4 pb-6 flex flex-col gap-0">
@@ -117,7 +117,7 @@ export default function Navbar() {
                   key={link.path}
                   href={link.path}
                   className={`font-sans text-sm tracking-[0.18em] uppercase py-4 border-b border-primary/8 transition-colors duration-200 ${
-                    location === link.path ? "text-primary" : "text-white/75 hover:text-white/90"
+                    location === link.path ? "text-primary" : "text-white/68 hover:text-primary/80"
                   }`}
                 >
                   {link.label}

@@ -104,10 +104,10 @@ export default function GaleriaPage() {
                 alt={item.label}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              {/* Overlay oscuro base */}
-              <div className="absolute inset-0 bg-background/25 group-hover:bg-background/10 transition-colors duration-500" />
+              {/* Overlay — ligero para que las imágenes respiren */}
+              <div className="absolute inset-0 bg-background/12 group-hover:bg-background/4 transition-colors duration-500" />
               {/* Etiqueta siempre visible en la parte inferior */}
-              <div className="absolute bottom-0 left-0 right-0 p-2.5 md:p-3 bg-gradient-to-t from-background/85 via-background/50 to-transparent">
+              <div className="absolute bottom-0 left-0 right-0 p-2.5 md:p-3 bg-gradient-to-t from-background/72 via-background/32 to-transparent">
                 <p className="font-sans text-[7px] md:text-[10px] text-white/80 tracking-[0.1em] uppercase leading-tight line-clamp-1">
                   {item.label}
                 </p>
