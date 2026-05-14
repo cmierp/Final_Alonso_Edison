@@ -2,7 +2,7 @@ import PageHeader from "@/components/PageHeader";
 import CTABanner from "@/components/CTABanner";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { MapPin, TrendingUp, Home, Layers } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 const tipologias = [
   {
@@ -78,9 +78,9 @@ export default function ProyectoPage() {
         subtitle="Renovación, preservación y comercialización de 11 espacios habitacionales de alto valor arquitectónico en la Colonia Tabacalera, CDMX."
       />
 
-      {/* Descripción + Ficha */}
-      <section className="py-20 md:py-28 px-6 md:px-12 max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-20 mb-24">
+      {/* ── Descripción + Ficha + Mejoras — warm espresso body ── */}
+      <section className="py-14 md:py-28 px-5 md:px-12 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-20 mb-16 md:mb-24">
           <motion.div {...fade()}>
             <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-6">El Edificio</p>
             <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6 leading-tight">
@@ -119,7 +119,7 @@ export default function ProyectoPage() {
         </div>
 
         {/* Mejoras */}
-        <div className="mb-24">
+        <div className="mb-0">
           <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-8">Alcance de la Intervención</p>
           <div className="grid md:grid-cols-2 gap-px bg-primary/10">
             {mejoras.map((m, i) => (
@@ -136,25 +136,25 @@ export default function ProyectoPage() {
         </div>
       </section>
 
-      {/* Tipologías */}
-      <section className="py-20 md:py-24 px-6 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-12">
+      {/* ── Tipologías — ivory editorial ── */}
+      <section style={{ background: "hsl(37 28% 92%)" }}>
+        <div className="py-14 md:py-24 px-5 md:px-12 max-w-6xl mx-auto">
+          <div className="mb-10 md:mb-12">
             <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4">Tipologías y Disponibilidad</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-foreground">
+            <h2 className="font-serif text-3xl md:text-4xl mb-3" style={{ color: "hsl(30 22% 14%)" }}>
               11 unidades · 3 tipologías
             </h2>
-            <p className="font-sans text-sm text-white/65 mt-4 max-w-lg">
+            <p className="font-sans text-sm mt-2 max-w-lg" style={{ color: "hsl(30 15% 34%)" }}>
               De 44 a 58 m² habitables, más terrazas y roof gardens privativos según tipología.
             </p>
           </div>
 
           {/* Desktop table */}
           <div className="hidden md:block mb-8">
-            <div className="grid grid-cols-6 gap-px bg-primary/10 mb-px">
+            <div className="grid grid-cols-6 gap-px mb-px" style={{ backgroundColor: "hsl(37 18% 80%)" }}>
               {["Tipología", "Unidades", "Recámaras", "Baños", "Superficie", "Estado"].map((h) => (
                 <div key={h} className="bg-card px-5 py-3">
-                  <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-primary/50">{h}</span>
+                  <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-primary/60">{h}</span>
                 </div>
               ))}
             </div>
@@ -162,7 +162,8 @@ export default function ProyectoPage() {
               <motion.div
                 key={t.tipo}
                 {...fade(i * 0.1)}
-                className="grid grid-cols-6 gap-px bg-primary/10 mb-px"
+                className="grid grid-cols-6 gap-px mb-px"
+                style={{ backgroundColor: "hsl(37 18% 80%)" }}
               >
                 <div className="bg-background px-5 py-5">
                   <p className="font-serif text-base text-foreground leading-snug">{t.tipo}</p>
@@ -190,7 +191,7 @@ export default function ProyectoPage() {
           </div>
 
           {/* Mobile cards */}
-          <div className="md:hidden space-y-px mb-8">
+          <div className="md:hidden space-y-px mb-8" style={{ backgroundColor: "hsl(37 18% 80%)" }}>
             {tipologias.map((t, i) => (
               <motion.div key={t.tipo} {...fade(i * 0.1)} className="bg-background p-6">
                 <p className="font-serif text-lg text-foreground mb-1">{t.tipo}</p>
@@ -215,14 +216,15 @@ export default function ProyectoPage() {
             ))}
           </div>
 
-          <p className="font-sans text-xs text-white/45 text-center">
+          <p className="font-sans text-xs text-center mb-8" style={{ color: "hsl(30 15% 42%)" }}>
             Precios y condiciones de adquisición disponibles a solicitud. Contacta a nuestros asesores.
           </p>
 
-          <div className="flex justify-center mt-8">
+          <div className="flex justify-center">
             <Link
               href="/contacto"
               className="px-10 py-4 bg-primary text-primary-foreground font-sans text-xs tracking-[0.22em] uppercase hover:bg-primary/90 transition-colors duration-250"
+              style={{ boxShadow: "0 4px 20px hsl(39 42% 58% / 0.25)" }}
             >
               Solicitar Información
             </Link>
@@ -230,8 +232,8 @@ export default function ProyectoPage() {
         </div>
       </section>
 
-      {/* Ubicación */}
-      <section className="py-20 md:py-28 px-6 md:px-12 max-w-6xl mx-auto">
+      {/* ── Ubicación — warm espresso body ── */}
+      <section className="py-14 md:py-28 px-5 md:px-12 max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
           <motion.div {...fade()}>
             <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-6">Ubicación</p>
@@ -240,7 +242,7 @@ export default function ProyectoPage() {
               <span className="text-primary">el corazón de la CDMX</span>
             </h2>
             <p className="font-sans text-sm text-white/78 leading-relaxed mb-6">
-              La Colonia Tabacalera concentra lo mejor de la vida urbana en Ciudad de México: patrimonio histórico, conectividad excepcional, museos, corporativos, gastronomía y servicios. Una zona con valor urbano probado y tendencia de revalorización sostenida.
+              La Colonia Tabacalera concentra lo mejor de la vida urbana en Ciudad de México: patrimonio histórico, conectividad excepcional, museos, corporativos, gastronomía y servicios.
             </p>
             <p className="font-sans text-sm text-white/78 leading-relaxed">
               Edison 58 se encuentra en el centro de todo esto, a pasos de Reforma, el Monumento a la Revolución y el Frontón México.
@@ -261,10 +263,10 @@ export default function ProyectoPage() {
         </div>
       </section>
 
-      {/* Potencial Patrimonial */}
-      <section className="py-20 md:py-24 px-6 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
+      {/* ── Potencial Patrimonial — warm dark ── */}
+      <section style={{ background: "hsl(30 20% 7%)" }}>
+        <div className="py-14 md:py-24 px-5 md:px-12 max-w-6xl mx-auto">
+          <div className="text-center mb-10 md:mb-14">
             <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-5">Inversión</p>
             <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
               Potencial patrimonial
@@ -279,16 +281,16 @@ export default function ProyectoPage() {
               <motion.div
                 key={p.label}
                 {...fade(i * 0.12)}
-                className="bg-background p-10 md:p-12"
+                className="bg-background p-8 md:p-12"
               >
                 <div className="w-10 h-px bg-primary/40 mb-8" />
                 <h3 className="font-serif text-xl text-foreground mb-4">{p.label}</h3>
-                <p className="font-sans text-sm text-white/75 leading-relaxed">{p.desc}</p>
+                <p className="font-sans text-sm text-white/72 leading-relaxed">{p.desc}</p>
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-14 border border-primary/15 p-8 md:p-10">
+          <div className="mt-10 md:mt-14 border border-primary/15 p-7 md:p-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               {[
                 { value: "11", label: "Unidades disponibles" },
@@ -298,7 +300,7 @@ export default function ProyectoPage() {
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="font-serif text-2xl md:text-3xl text-primary mb-2">{stat.value}</p>
-                  <p className="font-sans text-xs text-white/60 uppercase tracking-wide leading-snug">{stat.label}</p>
+                  <p className="font-sans text-xs text-white/58 uppercase tracking-wide leading-snug">{stat.label}</p>
                 </div>
               ))}
             </div>

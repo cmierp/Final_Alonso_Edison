@@ -15,7 +15,7 @@ const navLinks = [
 
 export default function Footer() {
   return (
-    <footer style={{ background: "hsl(30 10% 3%)" }} className="border-t border-primary/10">
+    <footer style={{ background: "hsl(30 20% 7%)" }} className="border-t border-primary/12">
 
       {/* ── Cuerpo principal ── */}
       <div className="max-w-6xl mx-auto px-5 md:px-12 pt-12 md:pt-16 pb-10 md:pb-14">

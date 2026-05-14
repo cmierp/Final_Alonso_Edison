@@ -53,7 +53,7 @@ export default function DesarrolladorPage() {
         subtitle="Un grupo inmobiliario con más de 30 años transformando edificios en zonas céntricas de la Ciudad de México."
       />
 
-      {/* ── GRUPO + BFC ── */}
+      {/* ── GRUPO + BFC — warm espresso body ── */}
       <section className="py-14 md:py-28 px-5 md:px-12 max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-px bg-primary/10 mb-10 md:mb-24">
 
@@ -141,40 +141,43 @@ export default function DesarrolladorPage() {
         </div>
       </section>
 
-      {/* ── MÉTRICAS ── */}
-      <section className="py-14 md:py-24 px-5 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
-        <div className="max-w-6xl mx-auto">
+      {/* ── MÉTRICAS — ivory editorial ── */}
+      <section style={{ background: "hsl(37 28% 92%)" }}>
+        <div className="py-14 md:py-24 px-5 md:px-12 max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-14">
             <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4 md:mb-5">Trayectoria</p>
-            <h2 className="font-serif text-2xl md:text-4xl text-foreground mb-3 md:mb-4 leading-tight">
+            <h2
+              className="font-serif text-2xl md:text-4xl mb-3 md:mb-4 leading-tight"
+              style={{ color: "hsl(30 22% 14%)" }}
+            >
               Experiencia que se mide<br />
               <span className="text-primary">en resultados</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-primary/10">
+          <div
+            className="grid grid-cols-2 md:grid-cols-4 gap-px"
+            style={{ backgroundColor: "hsl(37 18% 80%)" }}
+          >
             {metrics.map((m, i) => (
               <motion.div
                 key={m.label}
                 {...fade(i * 0.12)}
                 className="bg-background p-6 md:p-12 text-center"
               >
-                <p
-                  className="font-serif text-4xl md:text-6xl text-primary mb-3 md:mb-4"
-                  style={{ textShadow: "0 0 40px hsl(39 46% 61% / 0.2)" }}
-                >
+                <p className="font-serif text-4xl md:text-6xl text-primary mb-3 md:mb-4">
                   {m.value}
                 </p>
                 <div className="w-5 h-px bg-primary/40 mx-auto mb-3 md:mb-4" />
                 <p className="font-sans text-[10px] md:text-xs text-white/85 font-medium tracking-wide mb-1 md:mb-2 leading-snug">{m.label}</p>
-                <p className="font-sans text-[9px] md:text-xs text-white/55 leading-relaxed hidden sm:block">{m.detail}</p>
+                <p className="font-sans text-[9px] md:text-xs text-white/52 leading-relaxed hidden sm:block">{m.detail}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── PROYECTOS ANTES/DESPUÉS ── */}
+      {/* ── PROYECTOS ANTES/DESPUÉS — warm espresso body ── */}
       <section className="py-14 md:py-28 px-5 md:px-12 max-w-6xl mx-auto">
         <div className="mb-8 md:mb-14">
           <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4 md:mb-5">Experiencia Previa</p>
@@ -206,7 +209,6 @@ export default function DesarrolladorPage() {
                   <p className="font-sans text-xs text-primary tracking-[0.18em] uppercase mt-0.5">{p.colonia}</p>
                 </div>
 
-                {/* 3 datos: en mobile 2 col, en desktop 3 col */}
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
                   <div>
                     <p className="font-sans text-[9px] md:text-[10px] text-primary/40 tracking-[0.16em] uppercase mb-1">Deptos.</p>

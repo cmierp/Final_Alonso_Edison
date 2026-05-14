@@ -43,7 +43,7 @@ export default function HistoriaPage() {
         subtitle="Un edificio es mucho más que sus muros. Es la suma de las decisiones de quienes lo concibieron, el tiempo que lo ha habitado y el espíritu que lo define."
       />
 
-      {/* ── ARQUITECTOS ── */}
+      {/* ── ARQUITECTOS + OBRAS — warm espresso body ── */}
       <section className="py-14 md:py-28 px-5 md:px-12 max-w-6xl mx-auto">
         <div className="border border-primary/20 p-7 md:p-16 mb-12 md:mb-20 relative">
           <div className="absolute top-0 left-6 md:left-10 -translate-y-1/2">
@@ -68,7 +68,6 @@ export default function HistoriaPage() {
                 Su trabajo define el carácter visual e histórico del México urbano moderno. Cada uno de sus edificios es un documento arquitectónico vivo que comunica la cultura, los valores estéticos y las aspiraciones de su época.
               </p>
 
-              {/* Badge — visible en mobile debajo del texto */}
               <div className="border border-primary/30 px-4 py-3 flex items-center gap-3 mt-6 md:hidden">
                 <div className="w-1.5 h-1.5 bg-primary flex-shrink-0" />
                 <p className="font-sans text-xs text-primary tracking-[0.12em] leading-relaxed">
@@ -77,15 +76,14 @@ export default function HistoriaPage() {
               </div>
             </div>
 
-            {/* Columna derecha — solo en desktop */}
             <div className="space-y-6 hidden md:block">
               <div
                 className="h-64 border border-primary/15 flex items-center justify-center"
-                style={{ background: "hsl(30 15% 7%)" }}
+                style={{ background: "hsl(30 20% 12%)" }}
               >
                 <div className="text-center p-6">
-                  <p className="font-sans text-xs text-white/45 tracking-widest uppercase mb-2">Retrato / Archivo</p>
-                  <p className="font-serif text-sm text-white/35">Imagen histórica</p>
+                  <p className="font-sans text-xs text-white/40 tracking-widest uppercase mb-2">Retrato / Archivo</p>
+                  <p className="font-serif text-sm text-white/30">Imagen histórica</p>
                 </div>
               </div>
               <div className="border border-primary/30 px-6 py-4 flex items-center gap-4">
@@ -111,7 +109,7 @@ export default function HistoriaPage() {
                   : "border-primary/20 bg-card"
               } transition-colors duration-400`}
             >
-              {/* Mobile layout: year inline + content */}
+              {/* Mobile layout */}
               <div className="flex items-baseline gap-4 mb-3 md:hidden">
                 <span
                   className={`font-serif text-2xl font-light flex-shrink-0 ${
@@ -124,9 +122,9 @@ export default function HistoriaPage() {
               </div>
               <h3 className="font-serif text-xl md:hidden text-foreground mb-1">{obra.name}</h3>
               <p className="font-sans text-[10px] text-primary tracking-[0.2em] uppercase mb-3 md:hidden">{obra.subtitle}</p>
-              <p className="font-sans text-sm text-white/78 leading-relaxed md:hidden">{obra.desc}</p>
+              <p className="font-sans text-sm text-white/75 leading-relaxed md:hidden">{obra.desc}</p>
 
-              {/* Desktop layout: year + image + content en fila */}
+              {/* Desktop layout */}
               <div className="hidden md:flex gap-12 items-start">
                 <div className="w-36 flex-shrink-0">
                   <span
@@ -146,15 +144,15 @@ export default function HistoriaPage() {
                     }`}
                   >
                     <div className="text-center p-4">
-                      <p className="font-sans text-xs text-white/45 tracking-widest uppercase mb-1">Imagen</p>
-                      <p className="font-sans text-xs text-white/35">Archivo Histórico</p>
+                      <p className="font-sans text-xs text-white/40 tracking-widest uppercase mb-1">Imagen</p>
+                      <p className="font-sans text-xs text-white/30">Archivo Histórico</p>
                     </div>
                   </div>
                 </div>
                 <div className="flex-1">
                   <h3 className="font-serif text-3xl text-foreground mb-1">{obra.name}</h3>
                   <p className="font-sans text-xs text-primary tracking-[0.2em] uppercase mb-5">{obra.subtitle}</p>
-                  <p className="font-sans text-sm text-white/78 leading-relaxed">{obra.desc}</p>
+                  <p className="font-sans text-sm text-white/75 leading-relaxed">{obra.desc}</p>
                 </div>
               </div>
             </motion.div>
@@ -162,40 +160,43 @@ export default function HistoriaPage() {
         </div>
       </section>
 
-      {/* ── ART DÉCO CONTEXTO ── */}
-      <section className="py-14 md:py-24 px-5 md:px-12" style={{ background: "hsl(30 15% 4%)" }}>
-        <div className="max-w-6xl mx-auto">
+      {/* ── ART DÉCO CONTEXTO — ivory editorial ── */}
+      <section style={{ background: "hsl(37 28% 92%)" }}>
+        <div className="py-14 md:py-24 px-5 md:px-12 max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8 md:gap-20 items-center">
             <motion.div {...fade()}>
               <p className="text-primary tracking-[0.3em] text-xs uppercase font-sans mb-4 md:mb-6">Contexto</p>
-              <h2 className="font-serif text-2xl md:text-4xl text-foreground mb-4 md:mb-6 leading-tight">
+              <h2
+                className="font-serif text-2xl md:text-4xl mb-4 md:mb-6 leading-tight"
+                style={{ color: "hsl(30 22% 14%)" }}
+              >
                 El Art Déco en<br />
                 <span className="text-primary">la Ciudad de México</span>
               </h2>
-              <p className="font-sans text-sm text-white/78 leading-relaxed mb-4 md:mb-5">
+              <p className="font-sans text-sm leading-relaxed mb-4 md:mb-5" style={{ color: "hsl(30 15% 32%)" }}>
                 El Art Déco llegó a México en los años veinte del siglo pasado, de la mano de una generación de arquitectos que habían estudiado en Europa y traían consigo una visión nueva de la modernidad. La Ciudad de México se convirtió en el escenario privilegiado para esta expresión de elegancia geométrica y lujo sobrio.
               </p>
-              <p className="font-sans text-sm text-white/78 leading-relaxed mb-4 md:mb-5">
+              <p className="font-sans text-sm leading-relaxed mb-4 md:mb-5" style={{ color: "hsl(30 15% 32%)" }}>
                 La Colonia Tabacalera fue uno de los barrios favoritos de esta arquitectura. Sus calles conservan hasta hoy una concentración notable de edificios Art Déco que hacen de este barrio un referente del patrimonio urbano de la CDMX.
               </p>
-              <p className="font-sans text-sm text-white/78 leading-relaxed">
+              <p className="font-sans text-sm leading-relaxed font-medium" style={{ color: "hsl(30 22% 20%)" }}>
                 Edison 58 no es un edificio del pasado que se conserva. Es un edificio del pasado que se activa para el futuro.
               </p>
             </motion.div>
 
-            {/* Placeholder imagen — compacto en mobile, grande en desktop */}
+            {/* Image placeholder — warm ivory on light bg */}
             <motion.div
               {...fade(0.1)}
-              className="h-48 md:h-96 border border-primary/15 flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, hsl(30 15% 8%), hsl(39 20% 10%))" }}
+              className="h-48 md:h-96 border border-primary/20 flex items-center justify-center"
+              style={{ background: "linear-gradient(135deg, hsl(37 20% 85%), hsl(39 25% 82%))" }}
             >
               <div className="text-center p-6">
-                <svg width="40" height="40" viewBox="0 0 60 60" fill="none" className="mx-auto mb-3 opacity-20 md:w-[60px] md:h-[60px]">
-                  <rect x="20" y="20" width="20" height="20" transform="rotate(45 30 30)" stroke="hsl(39 46% 61%)" strokeWidth="1" fill="none"/>
-                  <rect x="10" y="10" width="40" height="40" transform="rotate(45 30 30)" stroke="hsl(39 46% 61%)" strokeWidth="0.5" fill="none"/>
+                <svg width="40" height="40" viewBox="0 0 60 60" fill="none" className="mx-auto mb-3 md:w-[60px] md:h-[60px]" style={{ opacity: 0.35 }}>
+                  <rect x="20" y="20" width="20" height="20" transform="rotate(45 30 30)" stroke="hsl(39 42% 45%)" strokeWidth="1" fill="none"/>
+                  <rect x="10" y="10" width="40" height="40" transform="rotate(45 30 30)" stroke="hsl(39 42% 45%)" strokeWidth="0.5" fill="none"/>
                 </svg>
-                <p className="font-sans text-[10px] md:text-xs text-white/40 tracking-widest uppercase">Imagen / Archivo Histórico</p>
-                <p className="font-serif text-xs md:text-sm text-white/20 mt-1 md:mt-2">Colonia Tabacalera, CDMX</p>
+                <p className="font-sans text-[10px] md:text-xs tracking-widest uppercase" style={{ color: "hsl(30 15% 40%)" }}>Imagen / Archivo Histórico</p>
+                <p className="font-serif text-xs md:text-sm mt-1 md:mt-2" style={{ color: "hsl(30 15% 52%)" }}>Colonia Tabacalera, CDMX</p>
               </div>
             </motion.div>
           </div>
