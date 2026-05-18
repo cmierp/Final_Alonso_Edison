@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import heroBg from "@assets/edison58_banner_(1)_1779141975483.jpeg";
 
 const DecoOrnament = () => (
   <svg width="120" height="20" viewBox="0 0 120 20" fill="none" className="mx-auto">
@@ -25,12 +26,19 @@ export default function Hero() {
     <section
       id="inicio"
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
-      style={{ background: "radial-gradient(ellipse at center top, hsl(30 20% 10%) 0%, hsl(30 15% 5%) 60%, hsl(30 10% 3%) 100%)" }}
     >
-      {/* Art Déco background pattern */}
-      <div className="absolute inset-0 opacity-[0.04]">
-        <div className="deco-pattern absolute inset-0" />
-      </div>
+      {/* Hero background image */}
+      <img
+        src={heroBg}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      {/* Dark overlay — preserves text legibility */}
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(to bottom, hsl(30 20% 6% / 0.72) 0%, hsl(30 15% 5% / 0.55) 40%, hsl(30 10% 4% / 0.80) 100%)" }}
+      />
 
       {/* Vertical gold lines */}
       <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent hidden md:block" />
@@ -41,14 +49,6 @@ export default function Hero() {
       <DecoCorner className="absolute top-12 right-12 rotate-90 hidden md:block" />
       <DecoCorner className="absolute bottom-12 left-12 -rotate-90 hidden md:block" />
       <DecoCorner className="absolute bottom-12 right-12 rotate-180 hidden md:block" />
-
-      {/* Background architectural placeholder */}
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          background: "linear-gradient(135deg, transparent 40%, hsl(39 46% 61% / 0.08) 50%, transparent 60%)"
-        }}
-      />
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-12 text-center">
