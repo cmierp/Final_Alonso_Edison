@@ -13,8 +13,6 @@ import imgRender5 from "@assets/Renders_edison_(5)_1779141685991.jpeg";
 import imgRender6 from "@assets/Renders_edison_(6)_1779141685992.jpeg";
 import imgRender7 from "@assets/Renders_edison_(7)_1779141685992.jpeg";
 
-const categories = ["Todo", "Renders", "Planos"];
-
 const galleryItems = [
   {
     id: 1,
@@ -75,13 +73,9 @@ const galleryItems = [
 ];
 
 export default function GaleriaPage() {
-  const [activeCategory, setActiveCategory] = useState("Todo");
   const [lightbox, setLightbox] = useState<number | null>(null);
 
-  const filtered =
-    activeCategory === "Todo"
-      ? galleryItems
-      : galleryItems.filter((g) => g.category === activeCategory);
+  const filtered = galleryItems;
 
   const currentIndex =
     lightbox !== null ? filtered.findIndex((g) => g.id === lightbox) : -1;
@@ -105,24 +99,6 @@ export default function GaleriaPage() {
       />
 
       <section className="py-14 md:py-28 px-4 md:px-12 max-w-6xl mx-auto">
-        {/* Filtros */}
-        <div className="flex items-center gap-px mb-6 md:mb-12 overflow-x-auto pb-px">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              data-testid={`filter-${cat}`}
-              className={`px-4 md:px-6 py-2.5 md:py-3 font-sans text-[10px] md:text-xs tracking-[0.18em] md:tracking-[0.2em] uppercase whitespace-nowrap transition-all duration-300 ${
-                activeCategory === cat
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-card text-white/65 hover:text-white/85"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
         {/* Grid */}
         <motion.div
           layout
