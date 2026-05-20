@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import heroBg from "@assets/edison58_banner_(1)_1779141975483.jpeg";
+import heroBg from "@assets/edison58_banner_(1)_1779293997260.jpeg";
 
 const DecoOrnament = () => (
   <svg width="120" height="20" viewBox="0 0 120 20" fill="none" className="mx-auto">
