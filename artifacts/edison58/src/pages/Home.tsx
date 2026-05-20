@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronDown, Landmark, MapPin, TrendingUp } from "lucide-react";
-import heroBg from "@assets/edison58_(1)_1778461367473.jpg";
+import heroBg from "@assets/edison58_banner_(1)_1779141975483.jpeg";
 
 const DecoRule = () => (
   <div className="flex items-center justify-center gap-3 my-6">
@@ -88,7 +88,7 @@ export default function Home() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="font-sans text-[10px] sm:text-xs tracking-[0.38em] uppercase text-primary/90 mb-6 sm:mb-8"
+            className="font-sans  text-white font-bold text-[10px] sm:text-xs tracking-[0.38em] uppercase text-primary/90 mb-6 sm:mb-8"
           >
             Colonia Tabacalera &nbsp;·&nbsp; Ciudad de México
           </motion.p>

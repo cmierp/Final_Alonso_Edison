@@ -64,7 +64,7 @@ export default function Navbar() {
               key={link.path}
               href={link.path}
               data-testid={`nav-link-${link.path.replace("/", "")}`}
-              className={`font-sans text-[10px] tracking-[0.22em] uppercase transition-all duration-250 whitespace-nowrap ${
+              className={`font-sans text-white text-[10px] tracking-[0.22em] uppercase transition-all duration-250 whitespace-nowrap ${
                 location === link.path
                   ? "text-primary"
                   : "text-foreground/42 hover:text-primary/75"
