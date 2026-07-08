@@ -36,7 +36,7 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: Build
-        run: PORT=3000 BASE_PATH=/edison58/ pnpm --filter @workspace/edison58 run build
+        run: PORT=3000 BASE_PATH=/Final_Alonso_Edison/ pnpm --filter @workspace/edison58 run build
 
       - name: Add .nojekyll
         run: touch artifacts/edison58/dist/public/.nojekyll

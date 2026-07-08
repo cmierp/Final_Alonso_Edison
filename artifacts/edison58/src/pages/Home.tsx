@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronDown, Landmark, MapPin, TrendingUp } from "lucide-react";
 import heroBg from "@assets/edison58_banner_(1)_1779141975483.jpeg";
+import existenciasPdf from "@assets/Existencias JULIO-26 Edison 58.pdf";
+import presentacionPdf from "@assets/Presentación Edison 58 ventas julio.pdf";
 
 const DecoRule = () => (
   <div className="flex items-center justify-center gap-3 my-6">
@@ -235,7 +237,7 @@ export default function Home() {
             style={{ backgroundColor: "hsl(37 18% 80%)" }}
           >
             {[
-              { value: "11", label: "Unidades disponibles", detail: "3 tipologías · 44 – 58 m²", path: "/proyecto" },
+              { value: "7", label: "Unidades disponibles", detail: "3 tipologías · 44 – 58 m²", path: "/proyecto" },
               { value: "590 m²", label: "Superficie vendible", detail: "Lobby + roof garden común", path: "/proyecto" },
               { value: "30+", label: "Años de experiencia", detail: "BFC Arquitectos · Grupo Inmobiliario", path: "/desarrollador" },
               { value: "INBA/INAH", label: "Patrimonio certificado", detail: "Catalogado como patrimonio histórico", path: "/historia" },
@@ -256,6 +258,25 @@ export default function Home() {
                 </Link>
               </motion.div>
             ))}
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-8 md:mt-10">
+            <a
+              href={existenciasPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-w-[170px] px-7 py-3.5 bg-primary text-primary-foreground font-sans text-xs tracking-[0.2em] uppercase hover:bg-primary/85 transition-colors duration-250"
+            >
+              Existencias
+            </a>
+            <a
+              href={presentacionPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-w-[170px] px-7 py-3.5 border border-primary/40 text-primary font-sans text-xs tracking-[0.2em] uppercase hover:bg-primary/10 transition-colors duration-250"
+            >
+              Presentación Edison 58
+            </a>
           </div>
         </div>
       </section>

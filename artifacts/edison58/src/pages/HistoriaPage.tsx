@@ -1,6 +1,11 @@
 import PageHeader from "@/components/PageHeader";
 import CTABanner from "@/components/CTABanner";
 import { motion } from "framer-motion";
+import imgTerraza from "@assets/WhatsApp_Image_2026-05-18_at_3.11.09_PM_(1)_1781379344688.jpeg";
+import imgKunhardt from "@assets/TeodoroKunhardt_1781380912355.jpg";
+import imgFrontonColor from "@assets/Palacio_Frontón_México_1781381033069.jpg";
+import imgCasaOHea from "@assets/Casa_O'Hea_1781381136346.jpg";
+import imgEdison58Render from "@assets/edison58render_1781381178426.jpeg";
 
 const obras = [
   {
@@ -9,6 +14,8 @@ const obras = [
     year: "1929",
     desc: "Una de las obras más representativas del Art Déco en la Ciudad de México. Declarada patrimonio arquitectónico de la nación, el Frontón México es un testimonio del esplendor visual de la época y de la maestría de Kunhardt & Capilla para articular escala, geometría y ornamento en un solo edificio monumental.",
     highlight: false,
+    img: imgFrontonColor,
+    imgAlt: "Palacio Frontón México — Tabacalera, CDMX",
   },
   {
     name: "Casa O'Hea",
@@ -16,6 +23,8 @@ const obras = [
     year: "c. 1930",
     desc: "Residencia neogótica civil que ejemplifica la versatilidad y profundidad del lenguaje arquitectónico de Kunhardt & Capilla. La Casa O'Hea fusiona estilos con una sofisticación que refleja el gusto y las aspiraciones de la burguesía mexicana del siglo XX.",
     highlight: false,
+    img: imgCasaOHea,
+    imgAlt: "Casa O'Hea — Av. Paseo de la Reforma, CDMX",
   },
   {
     name: "Edificio Edison 58",
@@ -23,6 +32,8 @@ const obras = [
     year: "Catalogado",
     desc: "Joya arquitectónica en el corazón de la Tabacalera. Hoy en proceso de transformación con visión contemporánea, Edison 58 preserva la esencia histórica que lo define mientras se prepara para una nueva etapa como espacio habitacional de alto valor patrimonial.",
     highlight: true,
+    img: imgEdison58Render,
+    imgAlt: "Edificio Edison 58 — Colonia Tabacalera, CDMX",
   },
 ];
 
@@ -77,14 +88,12 @@ export default function HistoriaPage() {
             </div>
 
             <div className="space-y-6 hidden md:block">
-              <div
-                className="h-64 border border-primary/15 flex items-center justify-center"
-                style={{ background: "hsl(30 20% 12%)" }}
-              >
-                <div className="text-center p-6">
-                  <p className="font-sans text-xs text-white/40 tracking-widest uppercase mb-2">Retrato / Archivo</p>
-                  <p className="font-serif text-sm text-white/30">Imagen histórica</p>
-                </div>
+              <div className="h-64 border border-primary/15 overflow-hidden">
+                <img
+                  src={imgKunhardt}
+                  alt="Palacio Frontón México — Archivo INAH"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="border border-primary/30 px-6 py-4 flex items-center gap-4">
                 <div className="w-2 h-2 bg-primary flex-shrink-0" />
@@ -136,18 +145,28 @@ export default function HistoriaPage() {
                   </span>
                 </div>
                 <div className="w-56 flex-shrink-0">
-                  <div
-                    className={`h-full min-h-[140px] border flex items-center justify-center ${
-                      obra.highlight
-                        ? "border-primary/30 bg-primary/5"
-                        : "border-primary/10 bg-background/50"
-                    }`}
-                  >
-                    <div className="text-center p-4">
-                      <p className="font-sans text-xs text-white/40 tracking-widest uppercase mb-1">Imagen</p>
-                      <p className="font-sans text-xs text-white/30">Archivo Histórico</p>
+                  {obra.img ? (
+                    <div className="h-full min-h-[140px] overflow-hidden border border-primary/15">
+                      <img
+                        src={obra.img}
+                        alt={obra.imgAlt}
+                        className="w-full h-full object-cover min-h-[140px]"
+                      />
                     </div>
-                  </div>
+                  ) : (
+                    <div
+                      className={`h-full min-h-[140px] border flex items-center justify-center ${
+                        obra.highlight
+                          ? "border-primary/30 bg-primary/5"
+                          : "border-primary/10 bg-background/50"
+                      }`}
+                    >
+                      <div className="text-center p-4">
+                        <p className="font-sans text-xs text-white/40 tracking-widest uppercase mb-1">Imagen</p>
+                        <p className="font-sans text-xs text-white/30">Archivo Histórico</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="flex-1">
                   <h3 className="font-serif text-3xl text-foreground mb-1">{obra.name}</h3>
@@ -184,20 +203,12 @@ export default function HistoriaPage() {
               </p>
             </motion.div>
 
-            {/* Image placeholder — warm ivory on light bg */}
-            <motion.div
-              {...fade(0.1)}
-              className="h-48 md:h-96 border border-primary/20 flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, hsl(37 20% 85%), hsl(39 25% 82%))" }}
-            >
-              <div className="text-center p-6">
-                <svg width="40" height="40" viewBox="0 0 60 60" fill="none" className="mx-auto mb-3 md:w-[60px] md:h-[60px]" style={{ opacity: 0.35 }}>
-                  <rect x="20" y="20" width="20" height="20" transform="rotate(45 30 30)" stroke="hsl(39 42% 45%)" strokeWidth="1" fill="none"/>
-                  <rect x="10" y="10" width="40" height="40" transform="rotate(45 30 30)" stroke="hsl(39 42% 45%)" strokeWidth="0.5" fill="none"/>
-                </svg>
-                <p className="font-sans text-[10px] md:text-xs tracking-widest uppercase" style={{ color: "hsl(30 15% 40%)" }}>Imagen / Archivo Histórico</p>
-                <p className="font-serif text-xs md:text-sm mt-1 md:mt-2" style={{ color: "hsl(30 15% 52%)" }}>Colonia Tabacalera, CDMX</p>
-              </div>
+            <motion.div {...fade(0.1)} className="overflow-hidden border border-primary/20">
+              <img
+                src={imgTerraza}
+                alt="Terraza Edison 58 — Colonia Tabacalera, CDMX"
+                className="w-full h-48 md:h-96 object-cover"
+              />
             </motion.div>
           </div>
         </div>
