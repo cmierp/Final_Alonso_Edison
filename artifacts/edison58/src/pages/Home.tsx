@@ -237,7 +237,7 @@ export default function Home() {
             style={{ backgroundColor: "hsl(37 18% 80%)" }}
           >
             {[
-              { value: "7", label: "Unidades disponibles", detail: "3 tipologías · 44 – 58 m²", path: "/proyecto" },
+              { value: "1", label: "Unidad disponible", detail: "3 tipologías · 44 – 58 m²", path: "/proyecto" },
               { value: "590 m²", label: "Superficie vendible", detail: "Lobby + roof garden común", path: "/proyecto" },
               { value: "30+", label: "Años de experiencia", detail: "BFC Arquitectos · Grupo Inmobiliario", path: "/desarrollador" },
               { value: "INBA/INAH", label: "Patrimonio certificado", detail: "Catalogado como patrimonio histórico", path: "/historia" },
