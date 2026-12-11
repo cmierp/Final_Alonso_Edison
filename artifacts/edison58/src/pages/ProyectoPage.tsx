@@ -293,7 +293,7 @@ export default function ProyectoPage() {
           <div className="mt-10 md:mt-14 border border-primary/15 p-7 md:p-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               {[
-                { value: "11", label: "Unidades disponibles" },
+                { value: "1", label: "Unidad disponible" },
                 { value: "590 m²", label: "Superficie vendible" },
                 { value: "Tabacalera", label: "Zona estratégica, CDMX" },
                 { value: "INBA/INAH", label: "Patrimonio certificado" },
